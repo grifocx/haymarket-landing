@@ -185,5 +185,5 @@ Conversion one-liner (ImageMagick): `magick input.png -resize 1200x -quality 82 
 - Answer content is Markdown in `content/answers/` — see `answers-update-guide.md`; the build validates every file (unique slugs, valid topics, 155-char descriptions, real `related` links) and fails with a named error if one is wrong
 - About-page facts live in `content/about.md`; the page must only state what that file states
 - Footer shop details come from `src/shopInfo.ts` — one file drives footer text and JSON-LD
-- No database: Supabase was removed in November 2025 and the site is fully static
+- No database: Supabase was removed in November 2025 and the site is fully static (the last `.env` leftovers were cleared in December 2026)
 - The design avoids purple/indigo colors per brand requirements

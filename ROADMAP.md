@@ -18,7 +18,7 @@ Full implementation spec: `features-implementation-guide.md`. Content to gather 
 
 ## High Priority
 
-- [x] **Prerender routes for per-page meta** — *Done November 2026* — Implemented with vite-react-ssg; every route ships its own static HTML with per-route title/description/canonical/OG tags (see `src/pageMeta.ts`). Residual cleanup: remove the now-unused `react-helmet-async` dependency and its Vite alias in `vite.config.ts`.
+- [x] **Prerender routes for per-page meta** — *Done November 2026* — Implemented with vite-react-ssg; every route ships its own static HTML with per-route title/description/canonical/OG tags (see `src/pageMeta.ts`). Follow-up completed December 2026: the unused `react-helmet-async` dependency and its Vite alias are removed.
 - [x] **Link the About page from navigation** — *Done December 2026* — About now appears in the Home desktop nav, the mobile menu, the non-Home header, and the footer quick links.
 - [ ] **Custom 404 status for unknown URLs** — *Low-Medium* — The SPA fallback (`_redirects`) serves the app shell with HTTP 200 for any unknown URL, so crawlers see home-page content under junk URLs. Serve a real 404 (Netlify `404.html` or a status-200 only for known routes) so soft-404s stop; visitors' behavior is unchanged.
 - [x] **Trim per-page JSON-LD** — *Done December 2026* — The site-wide FAQPage block now ships only on Home; every other route strips it (answer pages ship their own per-question FAQPage, topic/index pages BreadcrumbList, services its 12 Service/Offer blocks). BikeStore + Organization stay on every route.
@@ -65,4 +65,4 @@ Full implementation spec: `features-implementation-guide.md`. Content to gather 
 
 - **Priority rule:** quick wins first, then medium items, plan high-effort features carefully.
 - **Risk guide:** No risk = docs/content · Low = no significant UX change · Medium = needs cross-device/browser testing.
-- **Sequencing suggestion:** verify service prices against POS → quarterly answers accuracy pass → ship the two feature pages → WebP conversion → security headers → analytics + cookie banner (+ privacy/terms pages) → contact form. (Prerendering, the Answers hub, and the data-driven Services price table shipped November 2026.)
+- **Sequencing suggestion:** verify service prices against POS → quarterly answers accuracy pass → ship the two feature pages → WebP conversion → security headers → analytics + cookie banner (+ privacy/terms pages) → contact form. (Prerendering, the Answers hub, and the data-driven Services price table shipped November 2026; the five quick wins above shipped December 2026.)
