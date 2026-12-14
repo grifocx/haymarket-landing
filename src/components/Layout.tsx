@@ -91,6 +91,13 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
                     >
                       Answers
                     </Link>
+                    <Link
+                      to="/about"
+                      aria-label="Navigate to the about page"
+                      className="font-montserrat text-[#144D3A] hover:text-[#73BB44] transition-colors font-bold"
+                    >
+                      About
+                    </Link>
                     <button
                       onClick={(e) => handleNavClick(e, 'story')}
                       aria-label="Navigate to our story section"
@@ -121,6 +128,13 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
                     className="font-montserrat text-[#144D3A] hover:text-[#73BB44] transition-colors font-bold hidden sm:inline"
                   >
                     Answers
+                  </Link>
+                  <Link
+                    to="/about"
+                    aria-label="Navigate to the about page"
+                    className="font-montserrat text-[#144D3A] hover:text-[#73BB44] transition-colors font-bold hidden sm:inline"
+                  >
+                    About
                   </Link>
                 </div>
               )}
@@ -168,6 +182,13 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
                   className="block w-full text-left text-[#144D3A] hover:text-[#73BB44] py-2 font-medium"
                 >
                   Answers
+                </Link>
+                <Link
+                  to="/about"
+                  aria-label="Navigate to the about page"
+                  className="block w-full text-left text-[#144D3A] hover:text-[#73BB44] py-2 font-medium"
+                >
+                  About
                 </Link>
                 <button
                   onClick={(e) => handleNavClick(e, 'story')}
@@ -240,6 +261,11 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
                     <li>
                       <Link to="/answers" className="text-white/70 hover:text-[#73BB44] transition-colors">
                         Answers
+                      </Link>
+                    </li>
+                    <li>
+                      <Link to="/about" className="text-white/70 hover:text-[#73BB44] transition-colors">
+                        About
                       </Link>
                     </li>
                     <li>

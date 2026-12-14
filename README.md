@@ -126,7 +126,7 @@ WCAG 2.1 Level AA: full keyboard navigation (ESC closes modal/menu, Enter/Space 
 - **Generated sitemap**: `dist/sitemap.xml` is built automatically from the route list, with per-route `<lastmod>` dates taken from the content files' modification times — never edit the sitemap by hand
 - **IndexNow**: on Netlify/CI builds, changed URLs are submitted to IndexNow (used by Bing/Copilot); the key file is `public/{key}.txt`
 - Canonical URLs on `https://www.haymarketbicycles.com`
-- Schema.org: BikeStore (LocalBusiness, `@id` …/#store, every page), Organization, FAQPage (site-wide block, replaced on answer pages by per-question FAQPage schema; topic/index pages get BreadcrumbList), plus one Service + Offer block per service package on /services, generated from `content/service-prices.json`
+- Schema.org: BikeStore (LocalBusiness, `@id` …/#store) and Organization on every page; FAQPage only on Home (answer pages get their own per-question FAQPage; topic/index pages get BreadcrumbList); plus one Service + Offer block per service package on /services, generated from `content/service-prices.json`
 - Open Graph + Twitter cards with a 1200×630 `og-image.png`
 - `robots.txt` allows all crawlers including AI bots (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended — allowed on purpose), plus `sitemap.xml` in `/public`
 - Pages still hydrate into a normal React app after load, so interactivity is unchanged

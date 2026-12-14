@@ -45,8 +45,9 @@ function buildServiceJsonLd(packages: ServicePackage[]): unknown[] {
   });
 }
 
-// The template ships a site-wide FAQPage schema on every route. On answer
-// pages it is replaced by the per-page FAQPage built from that page's question.
+// index.html ships a site-wide FAQPage schema; it describes the business-level
+// questions answered on the Home page, so it is stripped from every other route
+// (answer pages get their own per-question FAQPage instead).
 function stripGlobalFaqPage(html: string): string {
   // tempered non-greedy so only the FAQPage script is removed, not neighbors
   return html.replace(
@@ -85,7 +86,6 @@ function injectHeadTags(html: string, route: string): string {
   const normalizedRoute = route.startsWith('/') ? route : `/${route}`;
   let meta;
   let jsonLd: unknown[] = [];
-  let stripFaq = false;
 
   if (normalizedRoute === '/answers') {
     meta = getPageMeta(route);
@@ -158,11 +158,9 @@ function injectHeadTags(html: string, route: string): string {
         ],
       },
     ];
-    stripFaq = true;
   } else if (normalizedRoute === '/services') {
     meta = getPageMeta(route);
     jsonLd = buildServiceJsonLd(loadServicePackages());
-    stripFaq = true;
   } else {
     meta = getPageMeta(route);
   }
@@ -190,7 +188,7 @@ function injectHeadTags(html: string, route: string): string {
     .replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${ogImage}" />`)
     .replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${ogImage}" />`);
 
-  if (stripFaq) {
+  if (normalizedRoute !== '/') {
     result = stripGlobalFaqPage(result);
   }
 
@@ -206,13 +204,6 @@ export default defineConfig({
   plugins: [react(), securityHeadersPlugin(), sitemapPlugin(), indexNowPlugin()],
   define: {
     __PRICES_UPDATED__: JSON.stringify(lastModForFiles(process.cwd(), routeSourceFile['/services'])),
-  },
-  resolve: {
-    alias: {
-      // react-helmet-async ships CJS as "main"; force its ESM build so the
-      // SSR pre-render bundle can be imported by Node with named exports
-      'react-helmet-async': new URL('./node_modules/react-helmet-async/lib/index.esm.js', import.meta.url).pathname,
-    },
   },
   ssgOptions: {
     script: 'async',

@@ -4,6 +4,13 @@ All notable changes to the Haymarket Bicycles website, in chronological order. F
 
 ## 2026
 
+### December 2026 — Quick Wins Sweep (5 items)
+
+- **About page linked from navigation** — added to the Home desktop nav, the mobile menu, the non-Home header (desktop widths), and the footer Quick Links; previously nothing on the site pointed at `/about`
+- **Leftover Supabase variables removed from `.env`** — the two `VITE_SUPABASE_*` variables were still present despite earlier cleanup notes claiming they were gone; the file now truly contains no variables. No code referenced them.
+- **robots.txt sitemap host fixed** — the `Sitemap:` line pointed at the apex domain; it now uses the canonical `https://www.haymarketbicycles.com/sitemap.xml`
+- **react-helmet-async removed** — the package (unused since the pre-rendering switch) is dropped from dependencies along with its ESM alias in `vite.config.ts`; build verified
+- **Per-page JSON-LD trimmed** — the site-wide FAQPage block (four generic shop questions from `index.html`) now ships only on Home; every other route strips it. Result per route: Home keeps FAQ + BikeStore + Organization; `/services` keeps BikeStore + Organization + its 12 Service/Offer blocks; answer pages keep their per-question FAQPage + BreadcrumbList; topic/index pages BreadcrumbList; Catalog and About keep BikeStore + Organization only. Verified by grep audit across the built pages.
 ### November 2026 — Services Price Table (data-driven)
 
 - **`content/service-prices.json` is now the single source of truth for service packages** — all 12 packages (name, price, what's included, optional `price_note`, optional per-row `turnaround`) migrated from the old hardcoded card data; `src/services.ts` is now a thin adapter over it so Home/Services keep working

@@ -20,4 +20,4 @@ User-agent: Applebot-Extended
 Allow: /
 User-agent: Bingbot
 Allow: /
-Sitemap: https://haymarketbicycles.com/sitemap.xml
+Sitemap: https://www.haymarketbicycles.com/sitemap.xml
