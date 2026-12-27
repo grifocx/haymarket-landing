@@ -25,7 +25,7 @@ Full implementation spec: `features-implementation-guide.md`. Content to gather 
 - [x] **Fix sitemap host in robots.txt** — *Done December 2026* — `Sitemap:` line now uses the canonical `www` host.
 - [x] **Remove unused react-helmet-async dependency** — *Done December 2026* — Dropped from dependencies along with the ESM Vite alias; build verified.
 - [ ] **Convert product images to WebP** — *Low-Medium* — The five product PNGs (9.6 MB total) are still what the site serves. Convert to 1200px WebP q82 (~97% smaller) and update `src/products.ts`; optionally remove the originals after verifying. One-liner in README's image guide.
-- [ ] **Netlify `_headers` for production security headers** — *Low* — The vite.config.ts header plugin only affects the dev server; production currently ships no security headers.
+- [x] **Netlify `_headers` for production security headers** — *Done December 2026* — `public/_headers` mirrors the five dev-server headers (nosniff, frame-deny, XSS filter, referrer policy, permissions policy) for the live site.
 - [ ] **Verify Netlify primary domain is www** — *Low* (non-code) — Site configuration → Domain management; apex must 301 to www. Required companion to the canonical-host fix.
 - [ ] **Align NAP across Google Business Profile, Yelp, Instagram bio** — *Low* (non-code) — Yelp shows Tue–Sat 12–6, Instagram bio M–Sa 10–6, website Tue–Sat 11–6 + Sun 12–5. Local SEO entity consistency.
 

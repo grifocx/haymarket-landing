@@ -4,6 +4,10 @@ All notable changes to the Haymarket Bicycles website, in chronological order. F
 
 ## 2026
 
+### December 2026 — Production Security Headers
+
+- **`public/_headers` added** — the five security headers the dev server already sets (`X-Content-Type-Options`, `X-Frame-Options`, `X-XSS-Protection`, `Referrer-Policy`, `Permissions-Policy`) now ship on the live Netlify site for every route. Previously production served no security headers at all; the build-time header plugin only affects local development. No app code changes.
+
 ### December 2026 — Quick Wins Sweep (5 items)
 
 - **About page linked from navigation** — added to the Home desktop nav, the mobile menu, the non-Home header (desktop widths), and the footer Quick Links; previously nothing on the site pointed at `/about`

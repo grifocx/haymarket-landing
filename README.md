@@ -59,7 +59,7 @@ content/
 ├── service-prices.json      # All 12 service packages: name, price, price_note, included, turnaround
 └── answers/                 # 24 answer Markdown files — each one is a page (see answers-update-guide.md)
 plugins/                     # Build plugins: answer loading, sitemap generation, IndexNow ping
-public/                      # Product images, logos, robots.txt, sitemap.xml, _redirects
+public/                      # Product images, logos, robots.txt, sitemap.xml, _redirects, _headers
 ```
 
 ## Key Pages & Sections
@@ -149,6 +149,7 @@ npm run lint       # ESLint
 2. Build command: `npm run build` · Publish directory: `dist`
 3. Ensure the primary domain is **www** (apex redirects to it)
 4. SPA routing is handled by `_redirects`
+5. Security headers are set by `public/_headers` (mirrors the dev-server headers in `vite.config.ts`)
 
 ### Post-deploy checklist
 
@@ -185,5 +186,6 @@ Conversion one-liner (ImageMagick): `magick input.png -resize 1200x -quality 82 
 - Answer content is Markdown in `content/answers/` — see `answers-update-guide.md`; the build validates every file (unique slugs, valid topics, 155-char descriptions, real `related` links) and fails with a named error if one is wrong
 - About-page facts live in `content/about.md`; the page must only state what that file states
 - Footer shop details come from `src/shopInfo.ts` — one file drives footer text and JSON-LD
+- Production security headers come from `public/_headers`; the dev server applies the same set via `vite.config.ts`
 - No database: Supabase was removed in November 2025 and the site is fully static (the last `.env` leftovers were cleared in December 2026)
 - The design avoids purple/indigo colors per brand requirements
