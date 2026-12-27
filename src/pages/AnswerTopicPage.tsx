@@ -25,13 +25,13 @@ export function AnswerTopicPage() {
           <nav aria-label="Breadcrumb" className="mb-6 text-sm">
             <ol className="flex flex-wrap items-center gap-2 text-gray-500">
               <li>
-                <Link to="/" className="hover:text-[#73BB44] transition-colors">
+                <Link to="/" className="hover:text-[#0d3326] transition-colors">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link to="/answers" className="hover:text-[#73BB44] transition-colors">
+                <Link to="/answers" className="hover:text-[#0d3326] transition-colors">
                   Answers
                 </Link>
               </li>
@@ -53,7 +53,7 @@ export function AnswerTopicPage() {
               <h1 className="font-montserrat text-4xl md:text-5xl font-extrabold text-[#144D3A]">
                 {config.label}
               </h1>
-              <p className="font-montserrat text-sm font-bold text-[#73BB44] mt-1">
+              <p className="font-montserrat text-sm font-bold text-[#4C7A22] mt-1">
                 {items.length} question{items.length === 1 ? '' : 's'}
               </p>
             </div>
@@ -74,13 +74,13 @@ export function AnswerTopicPage() {
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className="font-montserrat text-lg font-bold text-[#144D3A] group-hover:text-[#73BB44] transition-colors">
+                        <p className="font-montserrat text-lg font-bold text-[#144D3A] group-hover:text-[#144D3A] transition-colors">
                           {a.title}
                         </p>
                         <p className="text-gray-600 mt-1 leading-relaxed">{a.answerSummary}</p>
                       </div>
                       <ChevronRight
-                        className="w-6 h-6 text-gray-300 group-hover:text-[#73BB44] transition-colors flex-shrink-0 mt-1"
+                        className="w-6 h-6 text-gray-300 group-hover:text-[#144D3A] transition-colors flex-shrink-0 mt-1"
                         aria-hidden="true"
                       />
                     </div>
@@ -96,7 +96,7 @@ export function AnswerTopicPage() {
             </h2>
             <a
               href={shopInfo.phoneHref}
-              className="font-montserrat inline-flex items-center gap-2 mt-2 bg-[#F36E32] text-white px-8 py-4 rounded-full hover:bg-[#e05d21] transition-all transform hover:scale-105 font-bold shadow-lg min-h-[3rem]"
+              className="font-montserrat inline-flex items-center gap-2 mt-2 bg-[#B84E19] text-white px-8 py-4 rounded-full hover:bg-[#9A3F12] transition-all transform hover:scale-105 font-bold shadow-lg min-h-[3rem]"
             >
               <Phone className="w-5 h-5" aria-hidden="true" />
               {shopInfo.phoneDisplay}

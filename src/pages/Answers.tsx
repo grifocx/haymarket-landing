@@ -16,13 +16,13 @@ function QuestionCard({ slug, title, summary }: { slug: string; title: string; s
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="font-montserrat text-lg font-bold text-[#144D3A] group-hover:text-[#73BB44] transition-colors">
+          <p className="font-montserrat text-lg font-bold text-[#144D3A] group-hover:text-[#144D3A] transition-colors">
             {title}
           </p>
           <p className="text-gray-600 text-sm mt-1 leading-relaxed">{summary}</p>
         </div>
         <ChevronRight
-          className="w-6 h-6 text-gray-300 group-hover:text-[#73BB44] transition-colors flex-shrink-0 mt-1"
+          className="w-6 h-6 text-gray-300 group-hover:text-[#144D3A] transition-colors flex-shrink-0 mt-1"
           aria-hidden="true"
         />
       </div>
@@ -137,7 +137,7 @@ export function Answers() {
                         {config.label}
                       </h3>
                       <p className="text-gray-600 text-sm mb-3">{config.tagline}</p>
-                      <p className="font-montserrat text-sm font-bold text-[#73BB44]">
+                      <p className="font-montserrat text-sm font-bold text-[#4C7A22]">
                         {items.length} question{items.length === 1 ? '' : 's'}
                       </p>
                     </Link>
@@ -154,7 +154,7 @@ export function Answers() {
                       </h2>
                       <Link
                         to={`/answers/topic/${topic}`}
-                        className="font-montserrat text-sm font-bold text-[#73BB44] hover:text-[#144D3A] transition-colors flex-shrink-0"
+                        className="font-montserrat text-sm font-bold text-[#4C7A22] hover:text-[#3E641B] transition-colors flex-shrink-0"
                       >
                         View topic
                       </Link>
@@ -178,7 +178,7 @@ export function Answers() {
             </h2>
             <a
               href={shopInfo.phoneHref}
-              className="font-montserrat inline-flex items-center gap-2 mt-2 bg-[#F36E32] text-white px-8 py-4 rounded-full hover:bg-[#e05d21] transition-all transform hover:scale-105 font-bold shadow-lg min-h-[3rem]"
+              className="font-montserrat inline-flex items-center gap-2 mt-2 bg-[#B84E19] text-white px-8 py-4 rounded-full hover:bg-[#9A3F12] transition-all transform hover:scale-105 font-bold shadow-lg min-h-[3rem]"
             >
               <Phone className="w-5 h-5" aria-hidden="true" />
               {shopInfo.phoneDisplay}

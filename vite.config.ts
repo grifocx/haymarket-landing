@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { getPageMeta, BASE_URL } from './src/pageMeta';
-import { sitemapPlugin } from './plugins/sitemap';
+import { notFoundPagePlugin, sitemapPlugin } from './plugins/sitemap';
 import { indexNowPlugin } from './plugins/indexnow';
 import { loadAnswers } from './plugins/answers';
 import { loadServicePrices } from './plugins/services';
@@ -202,7 +202,7 @@ function injectHeadTags(html: string, route: string): string {
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  plugins: [react(), securityHeadersPlugin(), sitemapPlugin(), indexNowPlugin()],
+  plugins: [react(), securityHeadersPlugin(), sitemapPlugin(), notFoundPagePlugin(), indexNowPlugin()],
   ssgOptions: {
     script: 'async',
     dirStyle: 'nested',

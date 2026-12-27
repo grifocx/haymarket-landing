@@ -73,42 +73,42 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
                     <button
                       onClick={(e) => handleNavClick(e, 'services')}
                       aria-label="Navigate to services section"
-                      className="font-montserrat text-[#144D3A] hover:text-[#73BB44] transition-colors font-bold"
+                      className="font-montserrat text-[#144D3A] hover:text-[#0d3326] transition-colors font-bold"
                     >
                       Services
                     </button>
                     <button
                       onClick={(e) => handleNavClick(e, 'products')}
                       aria-label="Navigate to products section"
-                      className="font-montserrat text-[#144D3A] hover:text-[#73BB44] transition-colors font-bold"
+                      className="font-montserrat text-[#144D3A] hover:text-[#0d3326] transition-colors font-bold"
                     >
                       Products
                     </button>
                     <Link
                       to="/answers"
                       aria-label="Navigate to the answers page"
-                      className="font-montserrat text-[#144D3A] hover:text-[#73BB44] transition-colors font-bold"
+                      className="font-montserrat text-[#144D3A] hover:text-[#0d3326] transition-colors font-bold"
                     >
                       Answers
                     </Link>
                     <Link
                       to="/about"
                       aria-label="Navigate to the about page"
-                      className="font-montserrat text-[#144D3A] hover:text-[#73BB44] transition-colors font-bold"
+                      className="font-montserrat text-[#144D3A] hover:text-[#0d3326] transition-colors font-bold"
                     >
                       About
                     </Link>
                     <button
                       onClick={(e) => handleNavClick(e, 'story')}
                       aria-label="Navigate to our story section"
-                      className="font-montserrat text-[#144D3A] hover:text-[#73BB44] transition-colors font-bold"
+                      className="font-montserrat text-[#144D3A] hover:text-[#0d3326] transition-colors font-bold"
                     >
                       Our Story
                     </button>
                     <button
                       onClick={(e) => handleNavClick(e, 'contact')}
                       aria-label="Navigate to contact section"
-                      className="font-montserrat bg-[#F36E32] text-white px-6 py-2.5 rounded-full hover:bg-[#e05d21] transition-colors font-bold shadow-md"
+                      className="font-montserrat bg-[#B84E19] text-white px-6 py-2.5 rounded-full hover:bg-[#9A3F12] transition-colors font-bold shadow-md"
                     >
                       Contact Us
                     </button>
@@ -118,21 +118,21 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
                   <Link
                     to="/"
                     aria-label="Navigate back to home page"
-                    className="font-montserrat flex items-center gap-2 text-[#144D3A] hover:text-[#73BB44] transition-colors font-bold"
+                    className="font-montserrat flex items-center gap-2 text-[#144D3A] hover:text-[#0d3326] transition-colors font-bold"
                   >
                     ← Back to Home
                   </Link>
                   <Link
                     to="/answers"
                     aria-label="Navigate to the answers page"
-                    className="font-montserrat text-[#144D3A] hover:text-[#73BB44] transition-colors font-bold hidden sm:inline"
+                    className="font-montserrat text-[#144D3A] hover:text-[#0d3326] transition-colors font-bold hidden sm:inline"
                   >
                     Answers
                   </Link>
                   <Link
                     to="/about"
                     aria-label="Navigate to the about page"
-                    className="font-montserrat text-[#144D3A] hover:text-[#73BB44] transition-colors font-bold hidden sm:inline"
+                    className="font-montserrat text-[#144D3A] hover:text-[#0d3326] transition-colors font-bold hidden sm:inline"
                   >
                     About
                   </Link>
@@ -157,7 +157,7 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
                 {!isHome && (
                   <Link
                     to="/"
-                    className="block w-full text-left text-[#144D3A] hover:text-[#73BB44] py-2 font-medium"
+                    className="block w-full text-left text-[#144D3A] hover:text-[#3E641B] py-2 font-medium"
                   >
                     Home
                   </Link>
@@ -165,42 +165,42 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
                 <button
                   onClick={(e) => handleNavClick(e, 'services')}
                   onKeyDown={(e) => handleKeyDown(e, () => scrollToSection('services'))}
-                  className="block w-full text-left text-[#144D3A] hover:text-[#73BB44] py-2 font-medium"
+                  className="block w-full text-left text-[#144D3A] hover:text-[#3E641B] py-2 font-medium"
                 >
                   Services
                 </button>
                 <button
                   onClick={(e) => handleNavClick(e, 'products')}
                   onKeyDown={(e) => handleKeyDown(e, () => scrollToSection('products'))}
-                  className="block w-full text-left text-[#144D3A] hover:text-[#73BB44] py-2 font-medium"
+                  className="block w-full text-left text-[#144D3A] hover:text-[#3E641B] py-2 font-medium"
                 >
                   Products
                 </button>
                 <Link
                   to="/answers"
                   aria-label="Navigate to the answers page"
-                  className="block w-full text-left text-[#144D3A] hover:text-[#73BB44] py-2 font-medium"
+                  className="block w-full text-left text-[#144D3A] hover:text-[#3E641B] py-2 font-medium"
                 >
                   Answers
                 </Link>
                 <Link
                   to="/about"
                   aria-label="Navigate to the about page"
-                  className="block w-full text-left text-[#144D3A] hover:text-[#73BB44] py-2 font-medium"
+                  className="block w-full text-left text-[#144D3A] hover:text-[#3E641B] py-2 font-medium"
                 >
                   About
                 </Link>
                 <button
                   onClick={(e) => handleNavClick(e, 'story')}
                   onKeyDown={(e) => handleKeyDown(e, () => scrollToSection('story'))}
-                  className="block w-full text-left text-[#144D3A] hover:text-[#73BB44] py-2 font-medium"
+                  className="block w-full text-left text-[#144D3A] hover:text-[#3E641B] py-2 font-medium"
                 >
                   Our Story
                 </button>
                 <button
                   onClick={(e) => handleNavClick(e, 'contact')}
                   onKeyDown={(e) => handleKeyDown(e, () => scrollToSection('contact'))}
-                  className="block w-full text-left text-[#144D3A] hover:text-[#73BB44] py-2 font-medium"
+                  className="block w-full text-left text-[#144D3A] hover:text-[#3E641B] py-2 font-medium"
                 >
                   Contact Us
                 </button>
@@ -230,7 +230,7 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
               <address className="not-italic text-white/70 leading-relaxed">
                 <p>{fullAddress}</p>
                 <p className="mt-1">
-                  <a href={shopInfo.phoneHref} className="hover:text-[#73BB44] transition-colors">{shopInfo.phoneDisplay}</a>
+                  <a href={shopInfo.phoneHref} className="hover:text-[#0d3326] transition-colors">{shopInfo.phoneDisplay}</a>
                   {' · '}{shopInfo.hoursPlain}
                 </p>
               </address>
@@ -245,7 +245,7 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
                     <li>
                       <button
                         onClick={(e) => handleNavClick(e, 'services')}
-                        className="text-white/70 hover:text-[#73BB44] transition-colors"
+                        className="text-white/70 hover:text-[#0d3326] transition-colors"
                       >
                         Services
                       </button>
@@ -253,25 +253,25 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
                     <li>
                       <button
                         onClick={(e) => handleNavClick(e, 'products')}
-                        className="text-white/70 hover:text-[#73BB44] transition-colors"
+                        className="text-white/70 hover:text-[#0d3326] transition-colors"
                       >
                         Products
                       </button>
                     </li>
                     <li>
-                      <Link to="/answers" className="text-white/70 hover:text-[#73BB44] transition-colors">
+                      <Link to="/answers" className="text-white/70 hover:text-[#0d3326] transition-colors">
                         Answers
                       </Link>
                     </li>
                     <li>
-                      <Link to="/about" className="text-white/70 hover:text-[#73BB44] transition-colors">
+                      <Link to="/about" className="text-white/70 hover:text-[#0d3326] transition-colors">
                         About
                       </Link>
                     </li>
                     <li>
                       <button
                         onClick={(e) => handleNavClick(e, 'story')}
-                        className="text-white/70 hover:text-[#73BB44] transition-colors"
+                        className="text-white/70 hover:text-[#0d3326] transition-colors"
                       >
                         Our Story
                       </button>
@@ -285,7 +285,7 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
                       href="https://www.facebook.com/HaymarketBicycles/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-10 h-10 bg-[#F36E32] rounded-full flex items-center justify-center hover:bg-[#e05d21] transition-colors cursor-pointer"
+                      className="w-10 h-10 bg-[#B84E19] rounded-full flex items-center justify-center hover:bg-[#9A3F12] transition-colors cursor-pointer"
                     >
                       <span className="text-white font-bold">f</span>
                     </a>
@@ -303,13 +303,13 @@ export function Layout({ children, showNavigation = true }: LayoutProps) {
                       rel="noopener noreferrer"
                       className="w-10 h-10 bg-[#73BB44] rounded-full flex items-center justify-center hover:bg-[#5fa535] transition-colors cursor-pointer"
                     >
-                      <span className="text-white font-bold">tt</span>
+                      <span className="text-[#144D3A] font-bold">tt</span>
                     </a>
                   </div>
                 </div>
               </div>
               <div className="border-t border-white/20 pt-8 text-center">
-                <p className="text-white/60">© 2026 Haymarket Bicycles. All rights reserved.</p>
+                <p className="text-white/60">© {new Date().getFullYear()} Haymarket Bicycles. All rights reserved.</p>
               </div>
             </>
           )}

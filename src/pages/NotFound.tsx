@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Home, Wrench, Package } from 'lucide-react';
 import { Layout } from '../components/Layout';
+import { shopInfo } from '../shopInfo';
 
 export default function NotFound() {
   return (
@@ -20,7 +21,7 @@ export default function NotFound() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link
               to="/"
-              className="font-montserrat flex items-center gap-2 px-6 py-3 bg-[#F36E32] text-white rounded-full hover:bg-[#e05d21] transition-colors font-bold shadow-md"
+              className="font-montserrat flex items-center gap-2 px-6 py-3 bg-[#B84E19] text-white rounded-full hover:bg-[#9A3F12] transition-colors font-bold shadow-md"
             >
               <Home size={20} />
               Back to Home
@@ -45,17 +46,17 @@ export default function NotFound() {
             <p className="text-gray-600 mb-4">Need help? We're here for you!</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center text-sm">
               <a
-                href="tel:+17037541911"
-                className="text-[#F36E32] hover:text-[#e05d21] font-medium"
+                href={shopInfo.phoneE164.startsWith("+") ? shopInfo.phoneE164 : `tel:${shopInfo.phoneE164}`}
+                className="text-[#B84E19] hover:text-[#9A3F12] font-medium"
               >
-                Call us: (703) 754-1911
+                Call us: {shopInfo.phoneDisplay}
               </a>
               <span className="hidden sm:inline text-gray-400">|</span>
               <a
-                href="mailto:info@haymarketbicycles.com"
-                className="text-[#F36E32] hover:text-[#e05d21] font-medium"
+                href={`mailto:${shopInfo.email}`}
+                className="text-[#B84E19] hover:text-[#9A3F12] font-medium"
               >
-                Email: info@haymarketbicycles.com
+                Email: {shopInfo.email}
               </a>
             </div>
           </div>

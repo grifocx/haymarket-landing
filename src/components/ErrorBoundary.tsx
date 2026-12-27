@@ -1,5 +1,6 @@
 import { Component, ReactNode } from 'react';
 import { AlertCircle, Home, RefreshCw } from 'lucide-react';
+import { shopInfo } from '../shopInfo';
 
 interface Props {
   children: ReactNode;
@@ -77,17 +78,17 @@ export class ErrorBoundary extends Component<Props, State> {
               <p className="text-neutral-600 mb-4">Need immediate assistance?</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center text-sm">
                 <a
-                  href="tel:+17037541911"
+                  href={shopInfo.phoneE164.startsWith("+") ? shopInfo.phoneE164 : `tel:${shopInfo.phoneE164}`}
                   className="text-primary-600 hover:text-primary-700 font-medium"
                 >
-                  Call us: (703) 754-1911
+                  Call us: {shopInfo.phoneDisplay}
                 </a>
                 <span className="hidden sm:inline text-neutral-400">|</span>
                 <a
-                  href="mailto:info@haymarketbicycles.com"
+                  href={`mailto:${shopInfo.email}`}
                   className="text-primary-600 hover:text-primary-700 font-medium"
                 >
-                  Email: info@haymarketbicycles.com
+                  Email: {shopInfo.email}
                 </a>
               </div>
             </div>

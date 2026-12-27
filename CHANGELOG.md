@@ -4,6 +4,44 @@ All notable changes to the Haymarket Bicycles website, in chronological order. F
 
 ## 2026
 
+### December 2026 — Real 404 Status with a Dedicated Page (Review #10)
+
+- **Unknown URLs now return a true HTTP 404** — `public/_redirects` is a single rule
+  (`/*  /404.html  404`); the old SPA-fallback rewrite answered every address with
+  status 200 and the home page's title, description, and canonical, so crawlers saw
+  home-page duplicates under junk URLs. No SPA rule is needed because the pre-renderer
+  writes every known route to disk and Netlify serves static files before redirects.
+- **A dedicated 404 page is generated at build time** — a new build plugin derives
+  `dist/404.html` from the prerendered home page and gives it its own metadata from a new
+  `/404.html` entry in `src/pageMeta.ts`: title "Page Not Found | Haymarket Bicycles",
+  its own description and canonical, a `noindex` robots directive, and all structured
+  data stripped (a 404 page is not a business listing). Visitors get the same 404
+  experience as before — Back to Home / View Services / Browse Catalog buttons and shop
+  contact details from `shopInfo`.
+- Verified in the built output: `dist/404.html` carries the noindex meta and no JSON-LD,
+  the generated sitemap contains no `/404.html` URL, and every known route still ships
+  its own HTML. Typecheck, lint, and build pass.
+
+### December 2026 — Time-Bomb Copy Removed (Review #6)
+
+- **Copy that would go wrong on a known date is now derived or timeless** — the Home hero says "serving … since 2007" (never goes stale); the About page and the Home "Years of Service" stat compute their count from the founding year recorded in `shopInfo.ts` via a new shared helper, so they read 19 today and roll to 20 automatically in 2027; the footer copyright year comes from the build date.
+- **Unsourced marketing claims removed** — "15K+ Happy Riders" and "2000+ Bikes Sold" had no source anywhere in the project; the stats block now shows the sourced review count from `src/reviews.ts` ("1,097 Customer Reviews") alongside the derived years figure. Verified in the built HTML: no unsourced numbers remain, and the year values render correctly at prerender.
+
+### December 2026 — Shop Details Routed Through shopInfo (Review #5)
+
+- **One source of truth for the shop's contact details** — every hardcoded phone number, address, and email now reads from `src/shopInfo.ts`: the Home info bar and all four contact cards (the Google Maps link is now built from the shared address), the mobile sticky call bar (link + screen-reader label), the error boundary, and the 404 page. Previously a phone change meant editing at least five files, and the error pages — the ones nobody tests — were easy to miss. Built HTML renders identical values; typecheck, lint, and build pass.
+
+### December 2026 — Store-Hours Badge Computed Live (Review #4)
+
+- **The Open/Closed badge no longer freezes at build time** — the prerendered HTML now ships a neutral placeholder (the posted hours: "Tue-Sat 11-6 · Sun 12-5"), and the real Open/Closed state is computed after the page loads in the visitor's timezone, re-checked every minute so a tab left open past closing corrects itself. Crawlers no longer index a build-time open/closed verdict, and the badge text carries a hydration guard for the expected placeholder-to-status swap. The America/New_York timezone logic is unchanged. The remaining "Closed" in the built home page is the static Monday row in the contact card's hours table — correct content, not the badge.
+
+### December 2026 — CTA Contrast Fixes (Review #3)
+
+- **Primary buttons now meet WCAG AA** — every button that had white text on lime (`#73BB44`, 2.35:1) or orange (`#F36E32`, 2.96:1) now uses darkened accessible shades: lime → `#4C7A22`, orange → `#B84E19` (both ≥5:1), with matching darker hover shades. Affected every main CTA: Home hero buttons, "View Full Catalog", "Contact Us for Details", all answer-page call-to-action buttons, the mobile sticky call bar, the back-to-top button, and the modal "Call Now" button.
+- **Lime and orange text on white darkened** — "View topic"-style links, section labels ("From the shop"), stat numbers, the Home e-bike notice link, the "Open Now" badge text, and product category labels now use the darker shades instead of failing AA on white backgrounds. Nav/footer link hover colors moved from lime to dark green.
+- **Icons on bright brand fills** — white icons sitting on lime/orange circles (info bar, service cards, contact cards, About cards, phone modal, topic badges) switched to dark green so the pairing also clears the 3:1 non-text contrast floor; the bright brand fills themselves are kept, as are lime borders, bullet dots, and accent underlines. Social chips adjusted (dark-green glyph on the lime TikTok chip).
+- Verified: no `text-white`-on-`#73BB44`/`#F36E32` pairings remain in source or built HTML; typecheck, lint, and build pass.
+
 ### December 2026 — Real Content Dates for Sitemap and Prices Stamp (Review #2)
 
 - **Service prices file restructured with a real update date** — `content/service-prices.json` is now an object: `prices_updated` (a calendar-validated YYYY-MM-DD date) plus the `packages` array. The build validates the date; a fake date like `2026-13-45` fails the build with a named error. Staff workflow is unchanged — edit a price, then set `prices_updated` to the day you changed it.

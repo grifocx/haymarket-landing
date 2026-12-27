@@ -28,7 +28,7 @@ export function ProductCard({ product }: ProductCardProps) {
       </div>
 
       <div className="p-6">
-        <div className="font-montserrat text-sm font-bold text-[#F36E32] mb-2 uppercase tracking-wide">
+        <div className="font-montserrat text-sm font-bold text-[#B84E19] mb-2 uppercase tracking-wide">
           {product.category}
         </div>
 
@@ -52,7 +52,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <Link
           to="/#contact"
           aria-label={`Contact us for details about the ${product.name}`}
-          className="font-montserrat block w-full text-center bg-[#F36E32] text-white px-6 py-3 rounded-lg hover:bg-[#e05d21] transition-all transform hover:scale-105 font-bold shadow-lg"
+          className="font-montserrat block w-full text-center bg-[#B84E19] text-white px-6 py-3 rounded-lg hover:bg-[#9A3F12] transition-all transform hover:scale-105 font-bold shadow-lg"
         >
           Contact Us for Details
         </Link>

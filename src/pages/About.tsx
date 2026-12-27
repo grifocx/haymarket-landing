@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { Wrench, Bike, MapPin } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { BackToTop } from '../components/BackToTop';
+import { shopInfo } from '../shopInfo';
+import { yearsSinceFounding } from '../utils/helpers';
 
 // Facts sourced from content/about.md — do not invent or extend here.
 export function About() {
@@ -13,7 +15,7 @@ export function About() {
             About Us
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl leading-relaxed">
-            Haymarket Bicycles is an independent, locally owned bicycle shop in Haymarket, Virginia — not part of a chain or franchise. We opened in 2007 and have served Northern Virginia's cycling community for 19 years.
+            Haymarket Bicycles is an independent, locally owned bicycle shop in Haymarket, Virginia — not part of a chain or franchise. We opened in {shopInfo.founded} and have served Northern Virginia's cycling community for {yearsSinceFounding()} years.
           </p>
         </div>
       </section>
@@ -22,7 +24,7 @@ export function About() {
         <div className="max-w-4xl mx-auto grid md:grid-cols-3 gap-8">
           <div className="bg-white p-8 rounded-2xl shadow-md border border-gray-200">
             <div className="bg-[#F36E32] w-14 h-14 rounded-xl flex items-center justify-center mb-5">
-              <Bike className="w-7 h-7 text-white" />
+              <Bike className="w-7 h-7 text-[#144D3A]" />
             </div>
             <h2 className="font-montserrat text-2xl font-bold text-[#144D3A] mb-4">Brands We Carry</h2>
             <ul className="space-y-2 text-gray-600">
@@ -36,7 +38,7 @@ export function About() {
 
           <div className="bg-white p-8 rounded-2xl shadow-md border border-gray-200">
             <div className="bg-[#73BB44] w-14 h-14 rounded-xl flex items-center justify-center mb-5">
-              <Wrench className="w-7 h-7 text-white" />
+              <Wrench className="w-7 h-7 text-[#144D3A]" />
             </div>
             <h2 className="font-montserrat text-2xl font-bold text-[#144D3A] mb-4">Services We Offer</h2>
             <ul className="space-y-2 text-gray-600">
@@ -74,7 +76,7 @@ export function About() {
           </p>
           <Link
             to="/#contact"
-            className="font-montserrat inline-block bg-[#F36E32] text-white px-10 py-4 rounded-full hover:bg-[#e05d21] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]"
+            className="font-montserrat inline-block bg-[#B84E19] text-white px-10 py-4 rounded-full hover:bg-[#9A3F12] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]"
           >
             Contact Us Today
           </Link>

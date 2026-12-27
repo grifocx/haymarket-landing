@@ -77,3 +77,11 @@ export function isStoreOpen(): boolean {
   const closeTime = 18 * 60;
   return currentMinutes >= openTime && currentMinutes < closeTime;
 }
+
+import { shopInfo } from '../shopInfo';
+
+/** Whole years since the shop opened, from the single source of truth. */
+export function yearsSinceFounding(): number {
+  const founded = parseInt(shopInfo.founded, 10);
+  return new Date().getFullYear() - founded;
+}

@@ -34,41 +34,52 @@ every blocking/high finding; item 1 is a visible bug on the live site today.
   answer's `updated` frontmatter. The `__PRICES_UPDATED__` build constant is removed; the
   mtime helper remains only as a fallback.
 
-- [ ] **3. Fix the failing CTA contrast** — [Review #3, high] — *M*
-  White text on the lime (`#73BB44`) and orange (`#F36E32`) buttons measures 2.35:1 and
-  2.96:1 — both fail AA, and these are the main buttons ("Our Products", "Contact Us",
-  every answer CTA) and the "View topic" links. Verified fixes from the review: lime
-  behind white text → `#4C7A22` (5.10:1); orange behind white text → `#B84E19` (5.07:1);
-  lime link text on white → dark green on `#9CCB3B` (5.12:1). Keep the bright originals
-  for icons, borders, and fills where no text sits on them. Do this together with task 15
-  (theme tokens) — the change touches 118 hardcoded hex values.
+- [x] **3. Fix the failing CTA contrast** — [Review #3, high] — *M* — **Done 2026-12-27**
+  **Fixed:** all white-on-lime buttons → `#4C7A22` (5.10:1) and white-on-orange buttons →
+  `#B84E19` (5.07:1), with matching hover shades (`#3E641B`, `#9A3F12`). Lime/orange text
+  on white (links, labels, stat numbers) → darkened to `#4C7A22`/`#B84E19`; hover states
+  on nav links → dark green. Icons on bright lime/orange fills → dark green
+  (`#144D3A`) to clear the 3:1 non-text floor; topic icon colors in `answerTopics.ts`
+  updated to match. Bright originals kept for borders, dots, icon-only fills with dark
+  icons, and hover accents. Theme-token migration (task 15) still open.
 
-- [ ] **4. Make the store-hours badge compute after load** — [Review #4, high] — *S*
-  `StoreHours` computes Open/Closed during render, so the prerendered HTML freezes the
-  build-time state: a visitor with a tab open past closing sees a stale badge, and
-  crawlers index the build-time state (the hydration correction is itself a mismatch
-  re-render). Render a neutral placeholder in the static HTML and compute the real status
-  in an effect after mount, or use a minute-level interval with `suppressHydrationWarning`
-  on the label. The America/New_York timezone logic is correct — keep it.
+- [x] **4. Make the store-hours badge compute after load** — [Review #4, high] — *S* — **Done 2026-12-27**
+  **Fixed:** `StoreHours` now ships a neutral placeholder (the posted hours — always true,
+  always useful) in the prerendered HTML, then computes Open/Closed in an effect after
+  mount and re-checks every 60 seconds, so a long-open tab never shows a stale state and
+  crawlers no longer index a build-time open/closed verdict. Timezone logic untouched;
+  `suppressHydrationWarning` guards the label against the expected placeholder→status
+  swap.
 
-- [ ] **5. Route all shop details through `shopInfo`** — [Review #5, medium] — *S*
-  Phone/address are hardcoded in `src/pages/Home.tsx` (contact section),
-  `src/components/StickyMobileCTA.tsx`, `src/components/ErrorBoundary.tsx`, and
-  `src/pages/NotFound.tsx`. Point all of them at `src/shopInfo.ts` so a phone change is a
-  one-file edit — the error pages are the ones nobody thinks to update.
+- [x] **5. Route all shop details through `shopInfo`** — [Review #5, medium] — *S* — **Done 2026-12-27**
+  **Fixed:** every hardcoded phone/address/email now reads from `src/shopInfo.ts` —
+  Home's info bar and contact cards (including the Google Maps link, now built from the
+  full address), the mobile sticky call bar, the error boundary, and the 404 page. A
+  phone or address change is now a one-file edit. Verified: no hardcoded shop details
+  remain outside `shopInfo.ts`; built HTML renders identical values.
 
-- [ ] **6. Remove the time-bomb copy** — [Review #6, medium] — *S*
-  "19 years" (Home, About) becomes wrong in 2027 — derive it from `shopInfo.founded`;
-  "© 2026" in the footer — derive from the build year; "15K+ Happy Riders" and
-  "2000+ Bikes Sold" (Home) have no source anywhere in the repo — either source them or
-  drop them. Unsupported figures on a public site are a trust and legal problem, not just
-  a maintenance one.
+- [x] **6. Remove the time-bomb copy** — [Review #6, medium] — *S* — **Done 2026-12-27**
+  **Fixed:** the Home hero now says "since 2007" (never wrong); the About page and the
+  Home stats block compute their year count from `shopInfo.founded` via a new
+  `yearsSinceFounding()` helper — correct today (19), self-correcting in 2027. The footer
+  copyright year is derived from the build date. The unsourced "15K+ Happy Riders" and
+  "2000+ Bikes Sold" claims are removed; the stats block now shows "Years of Service"
+  plus the real review count from `src/reviews.ts` ("1,097 Customer Reviews").
 
-- [ ] **7. Serve a real 404** — [Review #10, medium] + [Roadmap] — *S–M*
-  Unknown URLs currently return HTTP 200 with the home page's title, description, and
-  canonical (confirmed live on a junk image URL), so crawlers see home-page duplicates
-  under junk addresses. Add a Netlify `404.html` with a true 404 status, and give unknown
-  routes their own metadata in `src/pageMeta.ts` instead of falling back to the home entry.
+- [x] **7. Serve a real 404** — [Review #10, medium] + [Roadmap] — *S–M* — **Done 2026-12-27**
+  **Fixed:** the build now generates `dist/404.html` from the prerendered home page via a
+  new `notFoundPagePlugin()` in `plugins/sitemap.ts`: it swaps in the 404 route's own
+  title/description/canonical from a new `/404.html` entry in `src/pageMeta.ts`, injects
+  `<meta name="robots" content="noindex" />`, and strips every JSON-LD block (a 404 page
+  is not a business listing). `public/_redirects` is now the single rule
+  `/*  /404.html  404` — unknown URLs get a true 404 status. No SPA-fallback rule is
+  needed: the pre-renderer writes every known route to disk (`/catalog` →
+  `dist/catalog/index.html`), and Netlify serves static files before applying redirects.
+  The old three-line `_redirects` (SPA rewrite first) would have shadowed the 404 rule
+  and kept returning 200s — caught and replaced before deploy. Verified in the build:
+  `dist/404.html` has its own title, noindex, zero JSON-LD blocks, and working
+  Back-to-Home/Services/Catalog links plus shop contact details from `shopInfo`; the
+  sitemap contains no `/404.html` URL; every known route still renders its own HTML.
 
 ## Q1–Q2 — Security hardening
 

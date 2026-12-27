@@ -90,7 +90,7 @@ export function PhoneModal({ isOpen, onClose, phoneNumber, displayNumber }: Phon
 
         <div className="text-center">
           <div className="bg-[#73BB44] w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Phone className="w-10 h-10 text-white" />
+            <Phone className="w-10 h-10 text-[#144D3A]" />
           </div>
 
           <h2 className="font-montserrat text-3xl font-bold text-[#144D3A] mb-4">
@@ -122,7 +122,7 @@ export function PhoneModal({ isOpen, onClose, phoneNumber, displayNumber }: Phon
             <a
               href={`tel:${phoneNumber}`}
               aria-label="Call Haymarket Bicycles now"
-              className="flex-1 font-montserrat bg-[#F36E32] text-white px-6 py-3 rounded-full hover:bg-[#e05d21] transition-all font-bold text-center"
+              className="flex-1 font-montserrat bg-[#B84E19] text-white px-6 py-3 rounded-full hover:bg-[#9A3F12] transition-all font-bold text-center"
             >
               Call Now
             </a>

@@ -9,6 +9,8 @@ import { ReviewCard } from '../components/ReviewCard';
 import { CommonQuestions } from '../components/CommonQuestions';
 import { reviews, totalReviewCount } from '../reviews';
 import { isMobileDevice, scrollToSection } from '../utils/helpers';
+import { shopInfo, fullAddress } from '../shopInfo';
+import { yearsSinceFounding } from '../utils/helpers';
 
 export function Home() {
   const [phoneModalOpen, setPhoneModalOpen] = useState(false);
@@ -49,13 +51,13 @@ export function Home() {
             Haymarket's Neighborhood Bicycle Shop
           </h1>
           <p className="text-xl text-gray-600 mb-8 leading-relaxed max-w-3xl mx-auto">
-            Serving Northern Virginia's cycling community for 19 years with expert service, quality bikes, and a community of cycling enthusiasts.
+            Serving Northern Virginia's cycling community since 2007 with expert service, quality bikes, and a community of cycling enthusiasts.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <button onClick={() => scrollToSection('services')} aria-label="View our services" className="font-montserrat bg-[#F36E32] text-white px-8 py-4 rounded-full hover:bg-[#e05d21] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]">
+            <button onClick={() => scrollToSection('services')} aria-label="View our services" className="font-montserrat bg-[#B84E19] text-white px-8 py-4 rounded-full hover:bg-[#9A3F12] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]">
               Our Services
             </button>
-            <button onClick={() => scrollToSection('products')} aria-label="View our products" className="font-montserrat bg-[#73BB44] text-white px-8 py-4 rounded-full hover:bg-[#5fa535] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]">
+            <button onClick={() => scrollToSection('products')} aria-label="View our products" className="font-montserrat bg-[#4C7A22] text-white px-8 py-4 rounded-full hover:bg-[#3E641B] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]">
               Our Products
             </button>
           </div>
@@ -66,23 +68,23 @@ export function Home() {
         <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
           <div className="flex items-center gap-4">
             <div className="bg-[#F36E32] p-3 rounded-lg min-w-[3rem] min-h-[3rem] flex items-center justify-center">
-              <MapPin className="w-6 h-6 text-white" />
+              <MapPin className="w-6 h-6 text-[#144D3A]" />
             </div>
             <div>
               <p className="font-montserrat font-bold text-[#144D3A] text-lg">Visit Us</p>
               <a
-                href="https://www.google.com/maps/search/?api=1&query=4414+Costello+Way+Haymarket+VA+20169"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-gray-600 hover:text-[#F36E32] hover:underline transition-colors cursor-pointer"
+                className="text-gray-600 hover:text-[#B84E19] hover:underline transition-colors cursor-pointer"
               >
-                4414 Costello Way, Haymarket, VA 20169
+                {fullAddress}
               </a>
             </div>
           </div>
           <div className="flex items-center gap-4">
             <div className="bg-[#73BB44] p-3 rounded-lg min-w-[3rem] min-h-[3rem] flex items-center justify-center">
-              <Clock className="w-6 h-6 text-white" />
+              <Clock className="w-6 h-6 text-[#144D3A]" />
             </div>
             <div>
               <p className="font-montserrat font-bold text-[#144D3A] text-lg">Store Hours</p>
@@ -96,11 +98,11 @@ export function Home() {
             <div>
               <p className="font-montserrat font-bold text-[#144D3A] text-lg">Call Us</p>
               <a
-                href="tel:7037541911"
+                href={shopInfo.phoneHref}
                 onClick={handleCallClick}
-                className="text-gray-600 hover:text-[#F36E32] transition-colors cursor-pointer"
+                className="text-gray-600 hover:text-[#B84E19] transition-colors cursor-pointer"
               >
-                (703) 754-1911
+                {shopInfo.phoneDisplay}
               </a>
             </div>
           </div>
@@ -119,7 +121,7 @@ export function Home() {
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all transform hover:-translate-y-2 border border-gray-200">
               <div className="bg-[#F36E32] w-16 h-16 rounded-xl flex items-center justify-center mb-6">
-                <Wrench className="w-8 h-8 text-white" />
+                <Wrench className="w-8 h-8 text-[#144D3A]" />
               </div>
               <h3 className="font-montserrat text-2xl font-bold text-[#144D3A] mb-4">Repairs & Maintenance</h3>
               <p className="text-gray-600 leading-relaxed mb-4">
@@ -143,7 +145,7 @@ export function Home() {
 
             <div className="bg-white p-8 rounded-2xl shadow-md hover:shadow-xl transition-all transform hover:-translate-y-2 border border-gray-200">
               <div className="bg-[#73BB44] w-16 h-16 rounded-xl flex items-center justify-center mb-6">
-                <Zap className="w-8 h-8 text-white" />
+                <Zap className="w-8 h-8 text-[#144D3A]" />
               </div>
               <h3 className="font-montserrat text-2xl font-bold text-[#144D3A] mb-4">E-Bike Specialists</h3>
               <p className="text-gray-600 leading-relaxed mb-4">
@@ -165,7 +167,7 @@ export function Home() {
               </ul>
               <p className="text-sm text-gray-500 italic border-t border-gray-200 pt-4">
                 We service e-bikes from major bicycle manufacturers with standard bicycle components.{' '}
-                <Link to="/services#ebike-requirements" className="text-[#73BB44] hover:text-[#5fa535] underline">
+                <Link to="/services#ebike-requirements" className="text-[#4C7A22] hover:text-[#3E641B] underline font-semibold">
                   View requirements
                 </Link>
               </p>
@@ -199,7 +201,7 @@ export function Home() {
           <div className="text-center mt-12">
             <Link
               to="/services"
-              className="font-montserrat inline-block bg-[#F36E32] text-white px-10 py-4 rounded-full hover:bg-[#e05d21] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]"
+              className="font-montserrat inline-block bg-[#B84E19] text-white px-10 py-4 rounded-full hover:bg-[#9A3F12] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]"
             >
               View All Services
             </Link>
@@ -219,7 +221,7 @@ export function Home() {
           <div className="grid md:grid-cols-4 gap-8">
             <div className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all transform hover:-translate-y-2 border border-gray-200">
               <div className="bg-[#F36E32] w-20 h-20 rounded-2xl flex items-center justify-center mb-4 mx-auto">
-                <Bike className="w-12 h-12 text-white" />
+                <Bike className="w-12 h-12 text-[#144D3A]" />
               </div>
               <h3 className="font-montserrat text-xl font-bold text-[#144D3A] text-center mb-2">Road Bikes</h3>
               <p className="text-gray-600 text-center text-sm leading-relaxed">
@@ -229,7 +231,7 @@ export function Home() {
 
             <div className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition-all transform hover:-translate-y-2 border border-gray-200">
               <div className="bg-[#73BB44] w-20 h-20 rounded-2xl flex items-center justify-center mb-4 mx-auto">
-                <Bike className="w-12 h-12 text-white" />
+                <Bike className="w-12 h-12 text-[#144D3A]" />
               </div>
               <h3 className="font-montserrat text-xl font-bold text-[#144D3A] text-center mb-2">Mountain Bikes</h3>
               <p className="text-gray-600 text-center text-sm leading-relaxed">
@@ -261,7 +263,7 @@ export function Home() {
           <div className="text-center mt-12">
             <Link
               to="/catalog"
-              className="font-montserrat inline-block bg-[#F36E32] text-white px-10 py-4 rounded-full hover:bg-[#e05d21] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]"
+              className="font-montserrat inline-block bg-[#B84E19] text-white px-10 py-4 rounded-full hover:bg-[#9A3F12] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]"
             >
               View Full Catalog
             </Link>
@@ -326,16 +328,12 @@ export function Home() {
               </p>
               <div className="flex items-center gap-8">
                 <div className="text-center">
-                  <div className="font-montserrat text-4xl font-extrabold text-[#F36E32] mb-2">19+</div>
-                  <div className="font-montserrat text-gray-600 font-bold">Years Experience</div>
+                  <div className="font-montserrat text-4xl font-extrabold text-[#B84E19] mb-2">{yearsSinceFounding()}</div>
+                  <div className="font-montserrat text-gray-600 font-bold">Years of Service</div>
                 </div>
                 <div className="text-center">
-                  <div className="font-montserrat text-4xl font-extrabold text-[#73BB44] mb-2">15K+</div>
-                  <div className="font-montserrat text-gray-600 font-bold">Happy Riders</div>
-                </div>
-                <div className="text-center">
-                  <div className="font-montserrat text-4xl font-extrabold text-[#CBD92A] mb-2">2000+</div>
-                  <div className="font-montserrat text-gray-600 font-bold">Bikes Sold</div>
+                  <div className="font-montserrat text-4xl font-extrabold text-[#4C7A22] mb-2">{totalReviewCount.toLocaleString()}</div>
+                  <div className="font-montserrat text-gray-600 font-bold">Customer Reviews</div>
                 </div>
               </div>
             </div>
@@ -367,7 +365,7 @@ export function Home() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
             <a
-              href="https://www.google.com/maps/search/?api=1&query=4414+Costello+Way+Haymarket+VA+20169"
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="bg-white p-8 rounded-2xl border-2 border-gray-200 hover:border-[#F5E100] transition-all shadow-sm hover:shadow-md block group min-h-[11rem]"
@@ -377,25 +375,25 @@ export function Home() {
                   <MapPin className="w-8 h-8 text-[#144D3A]" />
                 </div>
                 <h3 className="font-montserrat text-xl font-bold text-[#144D3A] mb-3">Location</h3>
-                <p className="text-gray-600 leading-relaxed group-hover:text-[#F36E32] transition-colors">
-                  4414 Costello Way<br />
-                  Haymarket, VA 20169
+                <p className="text-gray-600 leading-relaxed group-hover:text-[#B84E19] transition-colors">
+                  {shopInfo.streetAddress}<br />
+                  {shopInfo.city}, {shopInfo.state} {shopInfo.zip}
                 </p>
               </div>
             </a>
 
             <a
-              href="tel:7037541911"
+              href={shopInfo.phoneHref}
               onClick={handleCallClick}
               className="bg-white p-8 rounded-2xl border-2 border-gray-200 hover:border-[#73BB44] transition-all shadow-sm hover:shadow-md min-h-[11rem] block cursor-pointer"
             >
               <div className="flex flex-col items-center text-center">
                 <div className="bg-[#73BB44] w-16 h-16 rounded-full flex items-center justify-center mb-4">
-                  <Phone className="w-8 h-8 text-white" />
+                  <Phone className="w-8 h-8 text-[#144D3A]" />
                 </div>
                 <h3 className="font-montserrat text-xl font-bold text-[#144D3A] mb-3">Phone</h3>
-                <p className="text-gray-600 hover:text-[#73BB44] transition-colors leading-relaxed">
-                  (703) 754-1911
+                <p className="text-gray-600 hover:text-[#0d3326] transition-colors leading-relaxed">
+                  {shopInfo.phoneDisplay}
                 </p>
               </div>
             </a>
@@ -403,11 +401,11 @@ export function Home() {
             <div className="bg-white p-8 rounded-2xl border-2 border-gray-200 hover:border-[#F36E32] transition-all shadow-sm hover:shadow-md min-h-[11rem]">
               <div className="flex flex-col items-center text-center">
                 <div className="bg-[#F36E32] w-16 h-16 rounded-full flex items-center justify-center mb-4">
-                  <Mail className="w-8 h-8 text-white" />
+                  <Mail className="w-8 h-8 text-[#144D3A]" />
                 </div>
                 <h3 className="font-montserrat text-xl font-bold text-[#144D3A] mb-3">Email</h3>
-                <a href="mailto:info@haymarketbicycles.com" className="text-gray-600 hover:text-[#F36E32] transition-colors leading-relaxed cursor-pointer">
-                  info@haymarketbicycles.com
+                <a href={`mailto:${shopInfo.email}`} className="text-gray-600 hover:text-[#B84E19] transition-colors leading-relaxed cursor-pointer">
+                  {shopInfo.email}
                 </a>
               </div>
             </div>
@@ -441,9 +439,9 @@ export function Home() {
               Thanks for stopping by. We're here to help with all your cycling needs!
             </p>
             <a
-              href="tel:7037541911"
+              href={shopInfo.phoneHref}
               onClick={handleCallClick}
-              className="font-montserrat inline-block bg-[#F36E32] text-white px-10 py-4 rounded-full hover:bg-[#e05d21] transition-all transform hover:scale-105 font-bold text-lg shadow-lg cursor-pointer min-h-[3rem]"
+              className="font-montserrat inline-block bg-[#B84E19] text-white px-10 py-4 rounded-full hover:bg-[#9A3F12] transition-all transform hover:scale-105 font-bold text-lg shadow-lg cursor-pointer min-h-[3rem]"
             >
               Call Us Now
             </a>
@@ -454,8 +452,8 @@ export function Home() {
       <PhoneModal
         isOpen={phoneModalOpen}
         onClose={() => setPhoneModalOpen(false)}
-        phoneNumber="7037541911"
-        displayNumber="(703) 754-1911"
+        phoneNumber={shopInfo.phoneE164.replace("+", "")}
+        displayNumber={shopInfo.phoneDisplay}
       />
 
       <BackToTop />

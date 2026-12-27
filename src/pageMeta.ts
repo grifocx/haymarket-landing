@@ -43,6 +43,12 @@ export const pageMeta: Record<string, PageMeta> = {
       'Straight answers from Haymarket Bicycles about bike service and repair, e-bikes, buying a bike, bike fit, and riding locally in Haymarket, VA.',
     canonicalPath: '/answers',
   },
+  '/404.html': {
+    title: 'Page Not Found | Haymarket Bicycles',
+    description:
+      'That page could not be found. Browse our bikes, services, and answers — or call Haymarket Bicycles at (703) 754-1911 for help.',
+    canonicalPath: '/404.html',
+  },
 };
 
 export function getPageMeta(route: string): PageMeta {

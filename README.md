@@ -151,7 +151,7 @@ npm run lint       # ESLint
 1. Connect the Git repository
 2. Build command: `npm run build` · Publish directory: `dist`
 3. Ensure the primary domain is **www** (apex redirects to it)
-4. SPA routing is handled by `_redirects`
+4. `_redirects` is a single rule (`/*  /404.html  404`): unknown URLs get a real 404 status and a dedicated noindex 404 page. Known routes never hit it — the pre-renderer writes each one to disk (`/catalog` → `dist/catalog/index.html`), and on Netlify static files win over redirects.
 5. Security headers are set by `public/_headers` (mirrors the dev-server headers in `vite.config.ts`)
 
 ### Post-deploy checklist

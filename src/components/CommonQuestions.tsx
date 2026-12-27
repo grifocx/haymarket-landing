@@ -39,7 +39,7 @@ export function CommonQuestions({ topics, heading = 'Common questions' }: Common
             <div className="bg-[#73BB44]/10 w-10 h-10 rounded-xl flex items-center justify-center">
               <MessageCircleQuestion className="w-5 h-5 text-[#73BB44]" aria-hidden="true" />
             </div>
-            <p className="font-montserrat text-sm font-bold uppercase tracking-wide text-[#73BB44]">
+            <p className="font-montserrat text-sm font-bold uppercase tracking-wide text-[#4C7A22]">
               From the shop
             </p>
           </div>
@@ -56,11 +56,11 @@ export function CommonQuestions({ topics, heading = 'Common questions' }: Common
                 to={`/answers/${a.slug}`}
                 className="group h-full flex flex-col bg-white border border-gray-200 rounded-2xl p-6 hover:border-[#73BB44] hover:shadow-lg transition-all"
               >
-                <p className="font-montserrat text-lg font-bold text-[#144D3A] group-hover:text-[#73BB44] transition-colors mb-2">
+                <p className="font-montserrat text-lg font-bold text-[#144D3A] transition-colors mb-2">
                   {a.title}
                 </p>
                 <p className="text-gray-600 text-sm leading-relaxed flex-1">{a.answerSummary}</p>
-                <span className="font-montserrat text-sm font-bold text-[#73BB44] mt-4 inline-flex items-center gap-1">
+                <span className="font-montserrat text-sm font-bold text-[#4C7A22] mt-4 inline-flex items-center gap-1">
                   Read the answer
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                 </span>

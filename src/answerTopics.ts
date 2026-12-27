@@ -31,7 +31,7 @@ export const topicConfig: Record<Topic, TopicConfig> = {
     tagline: 'Tune-ups, repairs, and what they cost',
     icon: Wrench,
     color: '#73BB44',
-    iconColor: '#ffffff',
+    iconColor: '#144D3A',
     cta: { label: 'Book service', kind: 'link', to: '/services', icon: CalendarCheck },
   },
   'e-bikes': {
@@ -47,7 +47,7 @@ export const topicConfig: Record<Topic, TopicConfig> = {
     tagline: 'Brands, e-bikes, and choosing the right one',
     icon: ShoppingBag,
     color: '#F36E32',
-    iconColor: '#ffffff',
+    iconColor: '#144D3A',
     cta: { label: 'Book a test ride', kind: 'call', icon: Phone },
   },
   'bike-fit': {

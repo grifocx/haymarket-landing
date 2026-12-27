@@ -130,7 +130,7 @@ export function Services() {
           </p>
           <Link
             to="/#contact"
-            className="font-montserrat inline-block bg-[#F36E32] text-white px-10 py-4 rounded-full hover:bg-[#e05d21] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]"
+            className="font-montserrat inline-block bg-[#B84E19] text-white px-10 py-4 rounded-full hover:bg-[#9A3F12] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]"
           >
             Contact Us Today
           </Link>

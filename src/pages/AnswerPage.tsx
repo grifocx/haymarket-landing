@@ -44,7 +44,7 @@ function TopicQuestionList({ current, topic }: { current: string; topic: string 
               >
                 <span>{a.title}</span>
                 <ChevronRight
-                  className="w-4 h-4 text-gray-300 group-hover:text-[#73BB44] transition-colors flex-shrink-0 mt-0.5"
+                  className="w-4 h-4 text-gray-300 group-hover:text-[#144D3A] transition-colors flex-shrink-0 mt-0.5"
                   aria-hidden="true"
                 />
               </Link>
@@ -73,7 +73,7 @@ export function AnswerPage() {
     config.cta.kind === 'call' ? (
       <a
         href={shopInfo.phoneHref}
-        className="font-montserrat inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-[#F36E32] text-white px-8 py-4 rounded-full hover:bg-[#e05d21] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]"
+        className="font-montserrat inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-[#B84E19] text-white px-8 py-4 rounded-full hover:bg-[#9A3F12] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]"
       >
         <CtaIcon className="w-5 h-5" aria-hidden="true" />
         {config.cta.label}
@@ -81,7 +81,7 @@ export function AnswerPage() {
     ) : (
       <Link
         to={config.cta.to ?? '/services'}
-        className="font-montserrat inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-[#F36E32] text-white px-8 py-4 rounded-full hover:bg-[#e05d21] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]"
+        className="font-montserrat inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-[#B84E19] text-white px-8 py-4 rounded-full hover:bg-[#9A3F12] transition-all transform hover:scale-105 font-bold text-lg shadow-lg min-h-[3rem]"
       >
         <CtaIcon className="w-5 h-5" aria-hidden="true" />
         {config.cta.label}
@@ -95,13 +95,13 @@ export function AnswerPage() {
           <nav aria-label="Breadcrumb" className="mb-6 text-sm">
             <ol className="flex flex-wrap items-center gap-2 text-gray-500">
               <li>
-                <Link to="/" className="hover:text-[#73BB44] transition-colors">
+                <Link to="/" className="hover:text-[#0d3326] transition-colors">
                   Home
                 </Link>
               </li>
               <li aria-hidden="true">/</li>
               <li>
-                <Link to="/answers" className="hover:text-[#73BB44] transition-colors">
+                <Link to="/answers" className="hover:text-[#0d3326] transition-colors">
                   Answers
                 </Link>
               </li>
@@ -151,7 +151,7 @@ export function AnswerPage() {
                   </li>
                   <li className="flex items-start gap-3">
                     <Phone className="w-5 h-5 text-[#F36E32] flex-shrink-0 mt-0.5" aria-hidden="true" />
-                    <a href={shopInfo.phoneHref} className="hover:text-[#73BB44] transition-colors">
+                    <a href={shopInfo.phoneHref} className="hover:text-[#0d3326] transition-colors">
                       {shopInfo.phoneDisplay}
                     </a>
                   </li>
@@ -173,7 +173,7 @@ export function AnswerPage() {
                         >
                           <div className="flex items-start justify-between gap-4">
                             <div>
-                              <p className="font-montserrat font-bold text-[#144D3A] group-hover:text-[#73BB44] transition-colors">
+                              <p className="font-montserrat font-bold text-[#144D3A] group-hover:text-[#144D3A] transition-colors">
                                 {rel.title}
                               </p>
                               <p className="text-gray-600 text-sm mt-1 leading-relaxed">
@@ -181,7 +181,7 @@ export function AnswerPage() {
                             </p>
                             </div>
                             <ChevronRight
-                              className="w-6 h-6 text-gray-300 group-hover:text-[#73BB44] transition-colors flex-shrink-0 mt-1"
+                              className="w-6 h-6 text-gray-300 group-hover:text-[#144D3A] transition-colors flex-shrink-0 mt-1"
                               aria-hidden="true"
                             />
                           </div>
@@ -207,7 +207,7 @@ export function AnswerPage() {
           <div className="mt-12">
             <Link
               to="/answers"
-              className="font-montserrat inline-flex items-center gap-2 text-[#144D3A] hover:text-[#73BB44] transition-colors font-bold"
+              className="font-montserrat inline-flex items-center gap-2 text-[#144D3A] hover:text-[#0d3326] transition-colors font-bold"
             >
               <ArrowLeft className="w-5 h-5" aria-hidden="true" />
               Back to all answers

@@ -50,8 +50,11 @@ export function sitemapPlugin(): Plugin {
         (acc, a) => (a.updated > acc ? a.updated : acc),
         '2000-01-01'
       );
-      // override the /answers index entry (its pageMeta has no hand-maintained date)
-      const staticUrls = Object.keys(pageMeta).map((route) => {
+      // override the /answers index entry (its pageMeta has no hand-maintained date);
+      // /404.html is a status page, never a sitemap URL
+      const staticUrls = Object.keys(pageMeta)
+        .filter((route) => route !== '/404.html')
+        .map((route) => {
         const loc = route === '/' ? `${BASE_URL}/` : `${BASE_URL}${route}`;
         const lastmod = route === '/answers' ? newestAnswer : getRouteLastmod(root, route);
         return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
@@ -73,6 +76,49 @@ export function sitemapPlugin(): Plugin {
         ...answerUrls,
       ].join('\n')}\n</urlset>\n`;
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), xml, 'utf-8');
+    },
+  };
+}
+
+// A standalone 404 page with its own metadata and noindex, served with a real
+// 404 status by Netlify via the _redirects rule. SPA fallback keeps serving
+// known routes from /index.html (status 200).
+export function notFoundPagePlugin(): Plugin {
+  return {
+    name: 'generate-404-page',
+    apply: 'build',
+    closeBundle() {
+      const root = process.cwd();
+      const outDir = path.join(root, 'dist');
+      if (!fs.existsSync(outDir)) return;
+
+      const index = path.join(outDir, 'index.html');
+      if (!fs.existsSync(index)) return;
+
+      const meta = pageMeta['/404.html'];
+      let html = fs.readFileSync(index, 'utf-8');
+      html = html
+        .replace(/<title>[\s\S]*?<\/title>/, `<title>${meta.title}</title>`)
+        .replace(
+          /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
+          `<meta name="description" content="${meta.description}" />`
+        )
+        .replace(
+          /<link\s+rel="canonical"\s+href="[^"]*"\s*\/>/,
+          `<link rel="canonical" href="${BASE_URL}/404.html" />`
+        )
+        .replace(
+          '</title>',
+          '</title>\n    <meta name="robots" content="noindex" />'
+        );
+      // strip all structured data — a 404 page is not a business listing
+      html = html.replace(
+        /<script type="application\/ld\+json">[\s\S]*?<\/script>/g,
+        ''
+      );
+
+      fs.writeFileSync(path.join(outDir, '404.html'), html, 'utf-8');
+      console.log('[404] generated dist/404.html with noindex + own metadata');
     },
   };
 }
