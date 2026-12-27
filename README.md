@@ -77,6 +77,7 @@ public/                      # Product images, logos, robots.txt, sitemap.xml, _
 |------|---------|
 | `CHANGELOG.md` | Project history — all completed work, in order |
 | `ROADMAP.md` | All open and planned work, organized by priority |
+| `2027-task-list.md` | The year's full work plan — code-review findings + open roadmap items, sequenced by quarter |
 | `answers-update-guide.md` | Staff guide: how to add and edit the Q&A answer files (no code needed) |
 | `features-implementation-guide.md` | Build spec for the next two features (Local Rides + Maintenance Video Guides) |
 | `reviews-update-guide.md` | Staff guide: how to refresh the customer reviews quarterly |
@@ -103,8 +104,8 @@ public/                      # Product images, logos, robots.txt, sitemap.xml, _
 | Color | Hex | Usage |
 |-------|-----|-------|
 | Deep Forest Green | `#144D3A` | Headings, primary text |
-| Lime Green | `#73BB44` | Accents, hover states |
-| Coral Orange | `#F36E32` | Primary CTA buttons |
+| Lime Green | `#73BB44` | Accents, hover states (fails contrast behind white text — corrected shade in the 2027 task list) |
+| Coral Orange | `#F36E32` | Primary CTA buttons (fails contrast behind white text — corrected shade in the 2027 task list) |
 | Bright Yellow | `#F5E100` | Secondary accents, badges |
 | Lime | `#CBD92A` | Additional accent variety |
 
@@ -120,10 +121,12 @@ All colors are also defined in `src/theme.ts` (components still use hardcoded he
 
 WCAG 2.1 Level AA: full keyboard navigation (ESC closes modal/menu, Enter/Space activates items, focus trap in PhoneModal), ARIA labels on all controls, 48px minimum touch targets, timezone-correct store hours (America/New_York), semantic HTML with descriptive alt text.
 
+Note: the December 2026 code review measured white-on-lime and white-on-orange buttons below the AA contrast floor — the verified replacement shades and the wider accessibility fixes are tracked in the 2027 task list (tasks 3 and 12).
+
 ## SEO
 
 - **Static pre-rendering (SSG)**: every route ships a complete HTML file at build time with its own `<title>`, meta description, canonical URL, and Open Graph/Twitter tags — no JavaScript required to see page content or metadata. Per-route copy lives in `src/pageMeta.ts`
-- **Generated sitemap**: `dist/sitemap.xml` is built automatically from the route list, with per-route `<lastmod>` dates taken from the content files' modification times — never edit the sitemap by hand
+- **Generated sitemap**: `dist/sitemap.xml` is built automatically from the route list, with per-route `<lastmod>` dates — never edit the sitemap by hand (note: the date source currently reads file mtimes, which the 2027 task list replaces with real content dates)
 - **IndexNow**: on Netlify/CI builds, changed URLs are submitted to IndexNow (used by Bing/Copilot); the key file is `public/{key}.txt`
 - Canonical URLs on `https://www.haymarketbicycles.com`
 - Schema.org: BikeStore (LocalBusiness, `@id` …/#store) and Organization on every page; FAQPage only on Home (answer pages get their own per-question FAQPage; topic/index pages get BreadcrumbList); plus one Service + Offer block per service package on /services, generated from `content/service-prices.json`
@@ -166,7 +169,9 @@ npm run lint       # ESLint
 
 ## Managing Product Images
 
-Product images live in `/public/` and are referenced by filename in `src/products.ts`.
+- Product images live in `/public/` and are referenced from `src/products.ts` (currently by bare filename — the 2027 task list changes these to root-relative paths so they load on the catalog route).
+
+> Known issue (December 2026 review): bare filenames like `trek-domane.png` resolve against `/catalog/` on the catalog route and the images fail to load. Task 1 of `2027-task-list.md` fixes this with root-relative paths.
 
 | Attribute | Value |
 |-----------|-------|

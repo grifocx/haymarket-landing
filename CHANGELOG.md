@@ -4,6 +4,10 @@ All notable changes to the Haymarket Bicycles website, in chronological order. F
 
 ## 2026
 
+### December 2026 — External Code Review Received
+
+- **Full-codebase external review received** (fresh clone, typecheck/lint/build, live-site checks). 14 findings: one blocking (product images broken on /catalog), two high freshness issues (sitemap `lastmod` and the "Prices updated" stamp report the build date), high-priority CTA contrast failures (white on lime/orange below AA), a build-frozen store-hours badge, hardcoded shop details bypassing `shopInfo`, time-bomb copy ("19 years" wrong in 2027, unsourced marketing figures), string product prices, incomplete security headers (no CSP/HSTS), IndexNow state in `node_modules`, the confirmed production soft-404, plus dead-code, accessibility, typing, and testing items. "What works well" also documented. No code changed in this pass — every finding is captured, sequenced, and sized in `2027-task-list.md` (the year's operational plan); this review is the reference behind tasks 1–14 there.
+
 ### December 2026 — Production Security Headers
 
 - **`public/_headers` added** — the five security headers the dev server already sets (`X-Content-Type-Options`, `X-Frame-Options`, `X-XSS-Protection`, `Referrer-Policy`, `Permissions-Policy`) now ship on the live Netlify site for every route. Previously production served no security headers at all; the build-time header plugin only affects local development. No app code changes.

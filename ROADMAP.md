@@ -2,6 +2,8 @@
 
 Open and planned work for the Haymarket Bicycles website, ordered by priority within each tier. Completed work is in `CHANGELOG.md`; the two next features have a full build spec in `features-implementation-guide.md`.
 
+> **Operational plan note (December 2026):** the December 2026 external code review (14 findings — one live bug, false freshness dates, CTA contrast failures, and more) and every open item below are now sequenced into `2027-task-list.md`, the year's task list. Work from here forward is tracked there; this file remains the detailed backlog behind it.
+
 **Effort guide:** Low = under 1 hour · Medium = 1–4 hours · High = 4+ hours or multiple sessions
 
 ## Next Up — Two New Feature Pages
