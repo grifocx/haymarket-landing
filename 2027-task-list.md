@@ -15,14 +15,15 @@ delete it from `ROADMAP.md` if it appeared there too.
 Ordered by the review's own suggested sequence. Items 1–4 are small and together remove
 every blocking/high finding; item 1 is a visible bug on the live site today.
 
-- [ ] **1. Fix the product images on the Catalog page** — [Review #1, blocking] — *S*
-  The five products in `src/products.ts` store bare filenames (`trek-domane.png`), so on
-  `/catalog` the browser resolves them against the route and requests
-  `/catalog/trek-domane.png`, which does not exist — the SPA fallback answers and the
-  visitor sees the 404 page instead of the photo (confirmed live and in the built HTML).
-  Change to root-relative paths (`/trek-domane.png`), and add `width`/`height` to the
-  image in `ProductCard` to stop layout shift. Pair with task 16 (WebP) if scheduled in
-  the same pass — both touch the same five images.
+- [x] **1. Fix the product images on the Catalog page** — [Review #1, blocking] — *S* — **Done 2026-12-27**
+  The five products in `src/products.ts` stored bare filenames (`trek-domane.png`), so on
+  `/catalog` the browser resolved them against the route and requested
+  `/catalog/trek-domane.png`, which did not exist — the SPA fallback answered and the
+  visitor saw the 404 page instead of the photo (confirmed live and in the built HTML).
+  **Fixed:** root-relative paths (`/trek-domane.png`) in `src/products.ts`; `ProductCard`
+  img also gained `width`/`height` (1200×800 display box), `loading="lazy"`, and
+  `decoding="async"` to stop layout shift. Verified in the built HTML: all five cards
+  request `/<name>.png` and the files exist at the site root.
 
 - [ ] **2. Replace build-date freshness signals with real content dates** — [Review #2, high] — *M*
   The sitemap `lastmod` and the "Prices updated" stamp on /services both come from file

@@ -22,7 +22,7 @@ export const featuredProducts: Product[] = [
       '700c wheels with tubeless ready tires',
       'Hydraulic disc brakes'
     ],
-    imageUrl: 'trek-domane.png',
+    imageUrl: '/trek-domane.png',
     highlightColor: '#F36E32'
   },
   {
@@ -37,7 +37,7 @@ export const featuredProducts: Product[] = [
       'Dropper post for technical descents',
       '1x12 drivetrain for simplicity'
     ],
-    imageUrl: 'trek-fuel.png',
+    imageUrl: '/trek-fuel.png',
     highlightColor: '#73BB44'
   },
   {
@@ -52,7 +52,7 @@ export const featuredProducts: Product[] = [
       'Built-in lights and fenders',
       'Upright comfortable geometry'
     ],
-    imageUrl: 'aventon-level3.png',
+    imageUrl: '/aventon-level3.png',
     highlightColor: '#F5E100'
   },
   {
@@ -67,7 +67,7 @@ export const featuredProducts: Product[] = [
       'Rear rack and basket compatible',
       '9-speed for versatile riding'
     ],
-    imageUrl: 'trek-fx.png',
+    imageUrl: '/trek-fx.png',
     highlightColor: '#144D3A'
   },
   {
@@ -82,7 +82,7 @@ export const featuredProducts: Product[] = [
       'World-class geometry',
       'European heritage'
     ],
-    imageUrl: 'time-gravel.png',
+    imageUrl: '/time-gravel.png',
     highlightColor: '#F36E32'
   }
 ];

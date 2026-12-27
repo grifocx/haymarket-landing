@@ -4,6 +4,10 @@ All notable changes to the Haymarket Bicycles website, in chronological order. F
 
 ## 2026
 
+### December 2026 — Product Images Fixed on Catalog (Review #1)
+
+- **Product images now load on the catalog page** — the five products stored bare image filenames (`trek-domane.png`), so on `/catalog` the browser requested `/catalog/trek-domane.png`, which does not exist; the SPA fallback answered and visitors saw the 404 page instead of the photo (confirmed live during the December code review). Paths are now root-relative (`/trek-domane.png`), and the product card's image gained `width`/`height` (stops layout shift), `loading="lazy"`, and `decoding="async"`. Verified in the built HTML: all five cards request the correct root paths and the files exist. First of the 14 review findings to ship; tracked in `2027-task-list.md`.
+
 ### December 2026 — External Code Review Received
 
 - **Full-codebase external review received** (fresh clone, typecheck/lint/build, live-site checks). 14 findings: one blocking (product images broken on /catalog), two high freshness issues (sitemap `lastmod` and the "Prices updated" stamp report the build date), high-priority CTA contrast failures (white on lime/orange below AA), a build-frozen store-hours badge, hardcoded shop details bypassing `shopInfo`, time-bomb copy ("19 years" wrong in 2027, unsourced marketing figures), string product prices, incomplete security headers (no CSP/HSTS), IndexNow state in `node_modules`, the confirmed production soft-404, plus dead-code, accessibility, typing, and testing items. "What works well" also documented. No code changed in this pass — every finding is captured, sequenced, and sized in `2027-task-list.md` (the year's operational plan); this review is the reference behind tasks 1–14 there.

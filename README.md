@@ -169,9 +169,7 @@ npm run lint       # ESLint
 
 ## Managing Product Images
 
-- Product images live in `/public/` and are referenced from `src/products.ts` (currently by bare filename — the 2027 task list changes these to root-relative paths so they load on the catalog route).
-
-> Known issue (December 2026 review): bare filenames like `trek-domane.png` resolve against `/catalog/` on the catalog route and the images fail to load. Task 1 of `2027-task-list.md` fixes this with root-relative paths.
+- Product images live in `/public/` and are referenced from `src/products.ts` by root-relative paths (`/trek-domane.png`) so they load correctly on every route.
 
 | Attribute | Value |
 |-----------|-------|
