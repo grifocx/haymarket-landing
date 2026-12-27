@@ -35,9 +35,9 @@ reflects a simple, database-free, Netlify-hosted site.
 | File | Action | Status |
 |------|--------|--------|
 | `groupride.md` | Delete — old Supabase-backed Community Rides plan, superseded by this guide | **Done** |
-| `project_roadmap.md` | Delete — its open items were consolidated into `ROADMAP.md`, its history into `CHANGELOG.md` | **Done** |
+| `project_roadmap.md` | Delete — its open items were consolidated into `PLAN.md`, its history into `CHANGELOG.md` | **Done** |
 | `.env` | Remove leftover `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` | **Done** |
-| `README.md` | Rewritten without Supabase references; docs table now lists `CHANGELOG.md` and `ROADMAP.md` | **Done** |
+| `README.md` | Rewritten without Supabase references; docs table now lists `CHANGELOG.md` and `PLAN.md` | **Done** |
 
 Remaining: after implementation, search the project (excluding `node_modules`) for
 `supabase`, `database`, and `community ride` to confirm no stray references remain in
@@ -155,7 +155,7 @@ badge colors by difficulty:
 
 Use the darkened shades, not the bright originals: white text on bright lime (`#73BB44`)
 or orange (`#F36E32`) fails the WCAG AA contrast floor (2.35:1 and 2.96:1) — the same
-issue fixed site-wide in December 2026 (task 3 in `2027-task-list.md`).
+issue fixed site-wide in December 2026 (item 3 in `PLAN.md`).
 
 Surface badges can use a neutral style (`bg-gray-100 text-[#144D3A]`) or a subtle
 colored variant. Keep contrast readable on all badge backgrounds.
@@ -445,7 +445,7 @@ the two new routes have `pageMeta` entries (Section 6a) and route definitions in
 `<lastmod>` dates track the right source files (e.g. `src/rides.ts`,
 `src/maintenance.ts`), and give each route a hand-maintained `lastmod` in its
 `src/pageMeta.ts` entry (the pattern Home/Catalog/About use — see task 2 in
-`2027-task-list.md`). No hand-editing of any sitemap file — `public/sitemap.xml` is a
+`PLAN.md`). No hand-editing of any sitemap file — `public/sitemap.xml` is a
 stale legacy copy (a deletion candidate in task 10); the real sitemap is generated into
 `dist/` on every build.
 
@@ -593,7 +593,7 @@ Common first guides that provide the most value to customers:
 | `src/pageMeta.ts` | Add the two route entries (Section 6a) with hand-maintained `lastmod` dates |
 | `plugins/sitemap.ts` | Add the two routes to `routeSourceFile` (Section 6c) |
 | `README.md` | Docs table already references the new features via `features-implementation-guide.md` |
-| `ROADMAP.md` / `CHANGELOG.md` | Move the two feature items from "Next Up" to "Completed" with a dated changelog entry once shipped |
+| `PLAN.md` | Move the two feature items from "Mid-2027" to "Completed" with a dated changelog entry once shipped |
 
 ### Config Cleaned
 

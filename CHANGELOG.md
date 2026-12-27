@@ -1,8 +1,13 @@
 # Changelog
 
-All notable changes to the Haymarket Bicycles website, in chronological order. Future work lives in `ROADMAP.md`; day-to-day staff content workflows live in `reviews-update-guide.md`, `answers-update-guide.md`, and `features-implementation-guide.md`.
+All notable changes to the Haymarket Bicycles website, in chronological order. Open and future work lives in `PLAN.md`; day-to-day staff content workflows live in `reviews-update-guide.md`, `answers-update-guide.md`, and `features-implementation-guide.md`.
 
 ## 2026
+
+### December 2026 — Documentation Consolidated
+
+- **The two planning files are now one** — `ROADMAP.md` and `2027-task-list.md` tracked nearly the same work in two places (the roadmap had already fallen out of sync with the task list). Both are merged into a single `PLAN.md`: open work by priority up top, the seven completed code-review fixes as a record below. Every cross-reference in the README, CHANGELOG, and features guide updated to match.
+- **README slimmed to evergreen reference** — what the site is, the stack, how to run and deploy it, the post-deploy checklist, and pointers to the other docs. History and planning live in CHANGELOG and PLAN only.
 
 ### December 2026 — Real 404 Status with a Dedicated Page (Review #10)
 
@@ -50,7 +55,7 @@ All notable changes to the Haymarket Bicycles website, in chronological order. F
 
 ### December 2026 — Product Images Fixed on Catalog (Review #1)
 
-- **Product images now load on the catalog page** — the five products stored bare image filenames (`trek-domane.png`), so on `/catalog` the browser requested `/catalog/trek-domane.png`, which does not exist; the SPA fallback answered and visitors saw the 404 page instead of the photo (confirmed live during the December code review). Paths are now root-relative (`/trek-domane.png`), and the product card's image gained `width`/`height` (stops layout shift), `loading="lazy"`, and `decoding="async"`. Verified in the built HTML: all five cards request the correct root paths and the files exist. First of the 14 review findings to ship; tracked in `2027-task-list.md`.
+- **Product images now load on the catalog page** — the five products stored bare image filenames (`trek-domane.png`), so on `/catalog` the browser requested `/catalog/trek-domane.png`, which does not exist; the SPA fallback answered and visitors saw the 404 page instead of the photo (confirmed live during the December code review). Paths are now root-relative (`/trek-domane.png`), and the product card's image gained `width`/`height` (stops layout shift), `loading="lazy"`, and `decoding="async"`. Verified in the built HTML: all five cards request the correct root paths and the files exist. First of the 14 review findings to ship; tracked in `PLAN.md`.
 
 ### December 2026 — External Code Review Received
 
@@ -103,7 +108,7 @@ All notable changes to the Haymarket Bicycles website, in chronological order. F
 - **Unified footer on every page** — the footer now shows the shop name, full address, phone, and hours as plain text, all read from one shared config file (`src/shopInfo.ts`) that matches the JSON-LD values exactly; the old duplicated home-only footer block was removed
 - **New About page** (`/about`) — covers ownership (independent, locally owned), opening (2007), brands carried (Trek, Aventon, Time), services offered, and towns served; every fact is sourced from `content/about.md` (created alongside the page from facts already published on the site — the owner's name is not stated anywhere yet; edit `content/about.md` to add it)
 - About page ships its own static HTML with its own title/description/canonical, and is included in the generated sitemap
-- Not yet linked from navigation — adding it to the nav/footer links is an open item (see `ROADMAP.md`)
+- Not yet linked from navigation — adding it to the nav/footer links is an open item (shipped in December 2026; see the About-page nav entry above)
 
 ### November 2026 — Static Pre-rendering (SSG) + AI Crawler Policy
 
@@ -122,7 +127,7 @@ All notable changes to the Haymarket Bicycles website, in chronological order. F
 - Added the MailerLite Universal snippet to the shared page head so it loads on every page (Home, Catalog, Services, 404); account `2525753`
 - Snippet loads async in the background, so it does not slow the page down
 - The site itself shows nothing new yet — MailerLite forms/pop-ups created in the MailerLite dashboard will now display on the site automatically
-- Note: the cookie-consent banner and privacy policy page (see `ROADMAP.md`) became more relevant now that a third-party script is present, since MailerLite may set cookies
+- Note: the cookie-consent banner and privacy policy page (see `PLAN.md`) became more relevant now that a third-party script is present, since MailerLite may set cookies
 
 ### July 2026 — Code Review Fixes (9 fixes)
 

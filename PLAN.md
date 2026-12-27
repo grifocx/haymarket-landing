@@ -1,85 +1,17 @@
-# 2027 Task List — Haymarket Bicycles Website
+# Plan — Haymarket Bicycles Website
 
-The year's work plan in one place: every finding from the December 2026 external code
-review (full detail preserved in each task below) plus everything still open in
-`ROADMAP.md`. When a task ships, tick it here, move the entry to `CHANGELOG.md`, and
-delete it from `ROADMAP.md` if it appeared there too.
+All open work, in one place: the remaining findings from the December 2026 external code
+review plus every planned feature. Completed work and fix notes are at the bottom of this
+file and in detail in `CHANGELOG.md`.
 
 **Effort:** S = under 1 hour · M = 1–4 hours · L = 4+ hours or multiple sessions
-**Source tags:** [Review #N] = item N in the December 2026 code review · [Roadmap] = carried over from `ROADMAP.md`
+**Source tags:** [Review #N] = item N in the December 2026 code review · [Roadmap] = carried over from the old `ROADMAP.md`
 
 ---
 
 ## Q1 — Code-review fixes (do first)
 
-Ordered by the review's own suggested sequence. Items 1–4 are small and together remove
-every blocking/high finding; item 1 is a visible bug on the live site today.
-
-- [x] **1. Fix the product images on the Catalog page** — [Review #1, blocking] — *S* — **Done 2026-12-27**
-  The five products in `src/products.ts` stored bare filenames (`trek-domane.png`), so on
-  `/catalog` the browser resolved them against the route and requested
-  `/catalog/trek-domane.png`, which did not exist — the SPA fallback answered and the
-  visitor saw the 404 page instead of the photo (confirmed live and in the built HTML).
-  **Fixed:** root-relative paths (`/trek-domane.png`) in `src/products.ts`; `ProductCard`
-  img also gained `width`/`height` (1200×800 display box), `loading="lazy"`, and
-  `decoding="async"` to stop layout shift. Verified in the built HTML: all five cards
-  request `/<name>.png` and the files exist at the site root.
-
-- [x] **2. Replace build-date freshness signals with real content dates** — [Review #2, high] — *M* — **Done 2026-12-27**
-  **Fixed:** `content/service-prices.json` now carries a `prices_updated` date (validated by
-  the build — a fake calendar date fails the build with a named error); it drives both the
-  "Prices updated" stamp on /services and the `/services` sitemap `lastmod`. Home, Catalog,
-  and About carry a hand-maintained `lastmod` in `src/pageMeta.ts` (update it when page
-  content changes). The Answers index and topic pages derive their date from the newest
-  answer's `updated` frontmatter. The `__PRICES_UPDATED__` build constant is removed; the
-  mtime helper remains only as a fallback.
-
-- [x] **3. Fix the failing CTA contrast** — [Review #3, high] — *M* — **Done 2026-12-27**
-  **Fixed:** all white-on-lime buttons → `#4C7A22` (5.10:1) and white-on-orange buttons →
-  `#B84E19` (5.07:1), with matching hover shades (`#3E641B`, `#9A3F12`). Lime/orange text
-  on white (links, labels, stat numbers) → darkened to `#4C7A22`/`#B84E19`; hover states
-  on nav links → dark green. Icons on bright lime/orange fills → dark green
-  (`#144D3A`) to clear the 3:1 non-text floor; topic icon colors in `answerTopics.ts`
-  updated to match. Bright originals kept for borders, dots, icon-only fills with dark
-  icons, and hover accents. Theme-token migration (task 15) still open.
-
-- [x] **4. Make the store-hours badge compute after load** — [Review #4, high] — *S* — **Done 2026-12-27**
-  **Fixed:** `StoreHours` now ships a neutral placeholder (the posted hours — always true,
-  always useful) in the prerendered HTML, then computes Open/Closed in an effect after
-  mount and re-checks every 60 seconds, so a long-open tab never shows a stale state and
-  crawlers no longer index a build-time open/closed verdict. Timezone logic untouched;
-  `suppressHydrationWarning` guards the label against the expected placeholder→status
-  swap.
-
-- [x] **5. Route all shop details through `shopInfo`** — [Review #5, medium] — *S* — **Done 2026-12-27**
-  **Fixed:** every hardcoded phone/address/email now reads from `src/shopInfo.ts` —
-  Home's info bar and contact cards (including the Google Maps link, now built from the
-  full address), the mobile sticky call bar, the error boundary, and the 404 page. A
-  phone or address change is now a one-file edit. Verified: no hardcoded shop details
-  remain outside `shopInfo.ts`; built HTML renders identical values.
-
-- [x] **6. Remove the time-bomb copy** — [Review #6, medium] — *S* — **Done 2026-12-27**
-  **Fixed:** the Home hero now says "since 2007" (never wrong); the About page and the
-  Home stats block compute their year count from `shopInfo.founded` via a new
-  `yearsSinceFounding()` helper — correct today (19), self-correcting in 2027. The footer
-  copyright year is derived from the build date. The unsourced "15K+ Happy Riders" and
-  "2000+ Bikes Sold" claims are removed; the stats block now shows "Years of Service"
-  plus the real review count from `src/reviews.ts` ("1,097 Customer Reviews").
-
-- [x] **7. Serve a real 404** — [Review #10, medium] + [Roadmap] — *S–M* — **Done 2026-12-27**
-  **Fixed:** the build now generates `dist/404.html` from the prerendered home page via a
-  new `notFoundPagePlugin()` in `plugins/sitemap.ts`: it swaps in the 404 route's own
-  title/description/canonical from a new `/404.html` entry in `src/pageMeta.ts`, injects
-  `<meta name="robots" content="noindex" />`, and strips every JSON-LD block (a 404 page
-  is not a business listing). `public/_redirects` is now the single rule
-  `/*  /404.html  404` — unknown URLs get a true 404 status. No SPA-fallback rule is
-  needed: the pre-renderer writes every known route to disk (`/catalog` →
-  `dist/catalog/index.html`), and Netlify serves static files before applying redirects.
-  The old three-line `_redirects` (SPA rewrite first) would have shadowed the 404 rule
-  and kept returning 200s — caught and replaced before deploy. Verified in the build:
-  `dist/404.html` has its own title, noindex, zero JSON-LD blocks, and working
-  Back-to-Home/Services/Catalog links plus shop contact details from `shopInfo`; the
-  sitemap contains no `/404.html` URL; every known route still renders its own HTML.
+Ordered by the review's own suggested sequence. Items 1–7 are done (see Completed below).
 
 ## Q1–Q2 — Security hardening
 
@@ -142,8 +74,8 @@ every blocking/high finding; item 1 is a visible bug on the live site today.
 
 - [ ] **16. Convert product images to WebP** — [Roadmap] — *S–M*
   The five product PNGs total 9.6 MB. Convert to 1200px WebP q82 (~97% smaller), update
-  `src/products.ts`, remove the originals once verified. Natural to combine with task 1
-  (same five images) — conversion command is in the README's image guide.
+  `src/products.ts`, remove the originals once verified. Conversion command is in the
+  README's image guide.
 
 ---
 
@@ -196,16 +128,38 @@ Full build spec: `features-implementation-guide.md`; the content to gather first
 - [ ] **Polish backlog** — *S each* — self-host or preload Montserrat; replace og-image
   with a storefront/bike photo; richer image alt text; verify sticky mobile CTA across
   pages; decide on fuller non-Home navigation after the feature pages ship.
-- [ ] **Larger bets** (as capacity allows; detail in `ROADMAP.md`) — catalog filtering
-  and search, product image gallery, Google Maps embed, image lazy loading, service
-  booking, blog, e-bike landing page, dynamic OG images.
+- [ ] **Larger bets** (as capacity allows) — catalog filtering and search, product image
+  gallery, Google Maps embed, image lazy loading, service booking, blog, e-bike landing
+  page, dynamic OG images.
 
 ---
 
-## Suggested sequencing
+## Completed — December 2026 (code-review fixes 1–7)
 
-1. **Q1:** tasks 1–7 — small changes that clear every blocking/high review finding.
-2. **Q1–Q2:** security (8–9), then the cleanup sweep (10–13) in one pass.
-3. **All year:** content operations run in parallel — they are non-code.
-4. **Mid-year:** the two feature pages, then compliance/analytics (cookie banner →
-   privacy/terms → analytics), testing infrastructure, and the backlog.
+All seven findings from the December 2026 review's Q1 sequence shipped on 2026-12-27;
+full fix detail for each lives in the matching `CHANGELOG.md` entry.
+
+- [x] **1. Product images on Catalog fixed** — [Review #1, blocking] — root-relative
+  image paths + width/height/lazy-loading attributes on the product card.
+- [x] **2. Real content dates replace build-date freshness signals** — [Review #2, high]
+  — `prices_updated` in the services JSON, `updated` frontmatter for answers,
+  hand-maintained `lastmod` for the three static pages, newest-answer derivation for the
+  Answers index/topics. No build-date fallback remains in the sitemap.
+- [x] **3. CTA contrast fixed to WCAG AA** — [Review #3, high] — white-on-lime →
+  `#4C7A22` (5.10:1), white-on-orange → `#B84E19` (5.07:1), matching hovers, darkened
+  text-on-white, dark icons on bright fills.
+- [x] **4. Store-hours badge computed after load** — [Review #4, high] — neutral
+  prerender placeholder, Open/Closed computed on mount, re-checked every 60 seconds.
+- [x] **5. All shop details routed through `shopInfo`** — [Review #5, medium] — one-file
+  edits for phone/address/email everywhere, including the error boundary and 404 page.
+- [x] **6. Time-bomb copy removed** — [Review #6, medium] — "since 2007" hero,
+  derived years-of-service, footer year from build date, unsourced marketing claims
+  removed.
+- [x] **7. Real 404 status with a dedicated page** — [Review #10, medium] + [Roadmap] —
+  `dist/404.html` generated at build with its own meta + noindex + no structured data;
+  `_redirects` is a single `/*  /404.html  404` rule (known routes are real static files
+  and win over redirects).
+
+Earlier completed work: the full history lives in `CHANGELOG.md`. The old `ROADMAP.md`
+was merged into this file on 2026-12-27 to end the two-list sync problem; its remaining
+open items are the [Roadmap]-tagged entries above.

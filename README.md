@@ -29,7 +29,6 @@ src/
 │   ├── StickyMobileCTA.tsx  # Mobile sticky call/action bar
 │   ├── BackToTop.tsx        # Floating scroll-to-top button
 │   ├── StoreHours.tsx       # Real-time Open/Closed indicator
-│   ├── LoadingSpinner.tsx   # Route transition loader
 │   ├── CommonQuestions.tsx  # Accordion of answer links, shown per-topic context
 │   ├── ProductCard.tsx / ReviewCard.tsx
 │   └── ErrorBoundary.tsx
@@ -59,7 +58,7 @@ content/
 ├── service-prices.json      # All 12 service packages + the prices_updated date
 └── answers/                 # 24 answer Markdown files — each one is a page (see answers-update-guide.md)
 plugins/                     # Build plugins: answer loading, sitemap generation, IndexNow ping
-public/                      # Product images, logos, robots.txt, sitemap.xml, _redirects, _headers
+public/                      # Product images, logos, robots.txt, _redirects, _headers
 ```
 
 ## Key Pages & Sections
@@ -69,15 +68,14 @@ public/                      # Product images, logos, robots.txt, sitemap.xml, _
 - **Services** — service offerings in a price table built from `content/service-prices.json` (name, price, what's included, turnaround), a "Prices updated" date that always matches the sitemap, e-bike service requirements notice (`#ebike-requirements`), plus a "Common questions about service" block (service-repair answers). Each package also ships its own Service+Offer structured data.
 - **About** — ownership, brands carried, services offered, towns served. Facts sourced from `content/about.md`.
 - **Answers** (`/answers`) — Q&A hub: searchable index, 5 topic pages (`/answers/topic/<topic>`), and one page per question (`/answers/<slug>`, 24 answers). Each answer page ships its own FAQPage structured data. Content is Markdown files in `content/answers/` — see `answers-update-guide.md`.
-- **Contact** — no contact form; visitors call (703) 754-1911 or email info@haymarketbicycles.com. A contact form is on the roadmap.
+- **Contact** — no contact form; visitors call (703) 754-1911 or email info@haymarketbicycles.com. A contact form is on the plan.
 
 ## Documentation
 
 | File | Purpose |
 |------|---------|
 | `CHANGELOG.md` | Project history — all completed work, in order |
-| `ROADMAP.md` | All open and planned work, organized by priority |
-| `2027-task-list.md` | The year's full work plan — code-review findings + open roadmap items, sequenced by quarter |
+| `PLAN.md` | All open and planned work in one file — remaining review findings, features, content ops |
 | `answers-update-guide.md` | Staff guide: how to add and edit the Q&A answer files (no code needed) |
 | `features-implementation-guide.md` | Build spec for the next two features (Local Rides + Maintenance Video Guides) |
 | `reviews-update-guide.md` | Staff guide: how to refresh the customer reviews quarterly |
@@ -106,12 +104,12 @@ public/                      # Product images, logos, robots.txt, sitemap.xml, _
 | Deep Forest Green | `#144D3A` | Headings, primary text |
 | Lime Green | `#73BB44` | Bright accents: borders, dots, icon-only fills with dark icons |
 | Coral Orange | `#F36E32` | Bright accent fills (icons, badges) |
-| Accessible Lime (darkened) | `#4C7A22` | White-text CTAs and lime-colored text on white (5.10:1); hover `#3E641B` |
-| Accessible Orange (darkened) | `#B84E19` | White-text CTAs and orange-colored text on white (5.07:1); hover `#9A3F12` |
 | Bright Yellow | `#F5E100` | Secondary accents, badges |
 | Lime | `#CBD92A` | Additional accent variety |
+| Accessible Lime (darkened) | `#4C7A22` | White-text CTAs and lime-colored text on white (5.10:1); hover `#3E641B` |
+| Accessible Orange (darkened) | `#B84E19` | White-text CTAs and orange-colored text on white (5.07:1); hover `#9A3F12` |
 
-All colors are also defined in `src/theme.ts` (components still use hardcoded hex values; migrating to theme tokens is a roadmap item).
+All colors are also defined in `src/theme.ts` (components still use hardcoded hex values; migrating to theme tokens is on the plan).
 
 ### Typography
 
@@ -123,12 +121,12 @@ All colors are also defined in `src/theme.ts` (components still use hardcoded he
 
 WCAG 2.1 Level AA: full keyboard navigation (ESC closes modal/menu, Enter/Space activates items, focus trap in PhoneModal), ARIA labels on all controls, 48px minimum touch targets, timezone-correct store hours (America/New_York), semantic HTML with descriptive alt text.
 
-Note: the December 2026 code review measured white-on-lime (2.35:1) and white-on-orange (2.96:1) below the AA floor. Every white-text button and colored-text-on-white element now uses the darkened shades above (both ≥5:1), and icons on bright brand fills use dark green to clear the 3:1 non-text floor. Remaining accessibility work (dialog roles, focus management, scroll lock) is tracked in the 2027 task list (task 12).
+Every white-text button and colored-text-on-white element uses the darkened shades above (both ≥5:1), and icons on bright brand fills use dark green to clear the 3:1 non-text floor. Remaining accessibility work (dialog roles, focus management, scroll lock) is on the plan (item 12).
 
 ## SEO
 
 - **Static pre-rendering (SSG)**: every route ships a complete HTML file at build time with its own `<title>`, meta description, canonical URL, and Open Graph/Twitter tags — no JavaScript required to see page content or metadata. Per-route copy lives in `src/pageMeta.ts`
-- **Generated sitemap**: `dist/sitemap.xml` is built automatically from the route list, with per-route `<lastmod>` dates — never edit the sitemap by hand. Dates come from real content dates: `prices_updated` in the services JSON for /services, the answers' `updated` frontmatter for the Answers section, and a hand-maintained `lastmod` in `src/pageMeta.ts` for Home/Catalog/About (bump it when you change a page)
+- **Generated sitemap**: `dist/sitemap.xml` is built automatically from the route list, with per-route `<lastmod>` dates — never edit a sitemap by hand. Dates come from real content dates: `prices_updated` in the services JSON for /services, the answers' `updated` frontmatter for the Answers section, and a hand-maintained `lastmod` in `src/pageMeta.ts` for Home/Catalog/About (bump it when you change a page)
 - **IndexNow**: on Netlify/CI builds, changed URLs are submitted to IndexNow (used by Bing/Copilot); the key file is `public/{key}.txt`
 - Canonical URLs on `https://www.haymarketbicycles.com`
 - Schema.org: BikeStore (LocalBusiness, `@id` …/#store) and Organization on every page; FAQPage only on Home (answer pages get their own per-question FAQPage; topic/index pages get BreadcrumbList); plus one Service + Offer block per service package on /services, generated from `content/service-prices.json`
@@ -184,7 +182,7 @@ npm run lint       # ESLint
 
 Conversion one-liner (ImageMagick): `magick input.png -resize 1200x -quality 82 output.webp`
 
-**Note:** the original product PNGs are still in the project at full size and are what the site currently serves — converting them to WebP is an open roadmap item (see `ROADMAP.md`).
+**Note:** the original product PNGs are still in the project at full size and are what the site currently serves — converting them to WebP is on the plan (item 16).
 
 ## Notes
 
