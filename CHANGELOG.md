@@ -4,6 +4,12 @@ All notable changes to the Haymarket Bicycles website, in chronological order. F
 
 ## 2026
 
+### December 2026 — Real Content Dates for Sitemap and Prices Stamp (Review #2)
+
+- **Service prices file restructured with a real update date** — `content/service-prices.json` is now an object: `prices_updated` (a calendar-validated YYYY-MM-DD date) plus the `packages` array. The build validates the date; a fake date like `2026-13-45` fails the build with a named error. Staff workflow is unchanged — edit a price, then set `prices_updated` to the day you changed it.
+- **"Prices updated" stamp and `/services` sitemap date now come from that field** — previously both were computed from file modification times, which report the checkout/build date (every deploy claimed every page changed; a price change and a CSS tweak looked identical). The `__PRICES_UPDATED__` build constant was removed; the Services page reads the date from the same validated loader as the price table.
+- **Sitemap dates are content dates everywhere** — Home, Catalog, and About carry a hand-maintained `lastmod` in `src/pageMeta.ts` (update it when you change a page); the Answers index and topic pages derive their date from the newest answer's `updated` frontmatter automatically; answer pages already used their own frontmatter date. The mtime helper remains only as a fallback. No route in the generated sitemap reports the build date anymore.
+
 ### December 2026 — Product Images Fixed on Catalog (Review #1)
 
 - **Product images now load on the catalog page** — the five products stored bare image filenames (`trek-domane.png`), so on `/catalog` the browser requested `/catalog/trek-domane.png`, which does not exist; the SPA fallback answered and visitors saw the 404 page instead of the photo (confirmed live during the December code review). Paths are now root-relative (`/trek-domane.png`), and the product card's image gained `width`/`height` (stops layout shift), `loading="lazy"`, and `decoding="async"`. Verified in the built HTML: all five cards request the correct root paths and the files exist. First of the 14 review findings to ship; tracked in `2027-task-list.md`.

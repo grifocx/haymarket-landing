@@ -25,14 +25,14 @@ every blocking/high finding; item 1 is a visible bug on the live site today.
   `decoding="async"` to stop layout shift. Verified in the built HTML: all five cards
   request `/<name>.png` and the files exist at the site root.
 
-- [ ] **2. Replace build-date freshness signals with real content dates** — [Review #2, high] — *M*
-  The sitemap `lastmod` and the "Prices updated" stamp on /services both come from file
-  modification times, which report the checkout/build date, not the content date — every
-  deploy currently claims every page changed, and a price change looks identical to a CSS
-  tweak. Add a `prices_updated` field to `content/service-prices.json` and drive both the
-  stamp and the `/services` `lastmod` from it; use the answers' existing `updated`
-  frontmatter elsewhere, or a small route-date map in `src/pageMeta.ts` for the remaining
-  static pages. Never read mtimes for anything a visitor or crawler treats as a date.
+- [x] **2. Replace build-date freshness signals with real content dates** — [Review #2, high] — *M* — **Done 2026-12-27**
+  **Fixed:** `content/service-prices.json` now carries a `prices_updated` date (validated by
+  the build — a fake calendar date fails the build with a named error); it drives both the
+  "Prices updated" stamp on /services and the `/services` sitemap `lastmod`. Home, Catalog,
+  and About carry a hand-maintained `lastmod` in `src/pageMeta.ts` (update it when page
+  content changes). The Answers index and topic pages derive their date from the newest
+  answer's `updated` frontmatter. The `__PRICES_UPDATED__` build constant is removed; the
+  mtime helper remains only as a fallback.
 
 - [ ] **3. Fix the failing CTA contrast** — [Review #3, high] — *M*
   White text on the lime (`#73BB44`) and orange (`#F36E32`) buttons measures 2.35:1 and

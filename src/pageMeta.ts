@@ -5,6 +5,8 @@ export interface PageMeta {
   description: string;
   canonicalPath: string;
   ogImage?: string;
+  /** last real content-change date (YYYY-MM-DD) for the sitemap; update when page content changes */
+  lastmod?: string;
 }
 
 export const pageMeta: Record<string, PageMeta> = {
@@ -13,12 +15,14 @@ export const pageMeta: Record<string, PageMeta> = {
     description:
       "Haymarket Bicycles - Northern Virginia's trusted bike shop since 2007. Expert repairs, quality bikes, custom builds & fitting services in Haymarket, VA. Visit us today!",
     canonicalPath: '/',
+    lastmod: '2026-11-05',
   },
   '/catalog': {
     title: 'Featured Bikes Catalog | Haymarket Bicycles | Quality Bikes in Haymarket, VA',
     description:
       'Browse our curated selection of premium bicycles at Haymarket Bicycles. Featuring road bikes, mountain bikes, electric bikes, and more. Expert guidance to help you find the perfect bike for your riding style in Northern Virginia.',
     canonicalPath: '/catalog',
+    lastmod: '2026-12-27',
   },
   '/services': {
     title: 'Bike Repair & Service | Haymarket Bicycles | Expert Bicycle Maintenance in VA',
@@ -31,6 +35,7 @@ export const pageMeta: Record<string, PageMeta> = {
     description:
       "Learn about Haymarket Bicycles — an independent, locally owned bike shop in Haymarket, VA since 2007. Carrying Trek, Aventon, and Time. Serving Haymarket, Gainesville, and Northern Virginia.",
     canonicalPath: '/about',
+    lastmod: '2026-11-05',
   },
   '/answers': {
     title: 'Bike Answers & FAQs | Haymarket Bicycles',

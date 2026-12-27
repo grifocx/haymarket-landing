@@ -56,7 +56,7 @@ src/
 └── main.tsx                 # Entry point (ViteReactSSG)
 content/
 ├── about.md                 # Source-of-truth copy for the About page
-├── service-prices.json      # All 12 service packages: name, price, price_note, included, turnaround
+├── service-prices.json      # All 12 service packages + the prices_updated date
 └── answers/                 # 24 answer Markdown files — each one is a page (see answers-update-guide.md)
 plugins/                     # Build plugins: answer loading, sitemap generation, IndexNow ping
 public/                      # Product images, logos, robots.txt, sitemap.xml, _redirects, _headers
@@ -126,7 +126,7 @@ Note: the December 2026 code review measured white-on-lime and white-on-orange b
 ## SEO
 
 - **Static pre-rendering (SSG)**: every route ships a complete HTML file at build time with its own `<title>`, meta description, canonical URL, and Open Graph/Twitter tags — no JavaScript required to see page content or metadata. Per-route copy lives in `src/pageMeta.ts`
-- **Generated sitemap**: `dist/sitemap.xml` is built automatically from the route list, with per-route `<lastmod>` dates — never edit the sitemap by hand (note: the date source currently reads file mtimes, which the 2027 task list replaces with real content dates)
+- **Generated sitemap**: `dist/sitemap.xml` is built automatically from the route list, with per-route `<lastmod>` dates — never edit the sitemap by hand. Dates come from real content dates: `prices_updated` in the services JSON for /services, the answers' `updated` frontmatter for the Answers section, and a hand-maintained `lastmod` in `src/pageMeta.ts` for Home/Catalog/About (bump it when you change a page)
 - **IndexNow**: on Netlify/CI builds, changed URLs are submitted to IndexNow (used by Bing/Copilot); the key file is `public/{key}.txt`
 - Canonical URLs on `https://www.haymarketbicycles.com`
 - Schema.org: BikeStore (LocalBusiness, `@id` …/#store) and Organization on every page; FAQPage only on Home (answer pages get their own per-question FAQPage; topic/index pages get BreadcrumbList); plus one Service + Offer block per service package on /services, generated from `content/service-prices.json`
@@ -185,7 +185,7 @@ Conversion one-liner (ImageMagick): `magick input.png -resize 1200x -quality 82 
 
 ## Notes
 
-- Product and review data are static TypeScript files, service packages live in `content/service-prices.json` — see `reviews-update-guide.md` and `features-implementation-guide.md` for non-developer editing workflows; a price change is a one-file edit that updates the table, the "Prices updated" stamp, the sitemap date, and the per-package structured data automatically
+- Product and review data are static TypeScript files, service packages live in `content/service-prices.json` — see `reviews-update-guide.md` and `features-implementation-guide.md` for non-developer editing workflows; a price change is a one-file edit that updates the table, the "Prices updated" stamp, the sitemap date, and the per-package structured data automatically (remember to set `prices_updated` to the day of the change)
 - Answer content is Markdown in `content/answers/` — see `answers-update-guide.md`; the build validates every file (unique slugs, valid topics, 155-char descriptions, real `related` links) and fails with a named error if one is wrong
 - About-page facts live in `content/about.md`; the page must only state what that file states
 - Footer shop details come from `src/shopInfo.ts` — one file drives footer text and JSON-LD

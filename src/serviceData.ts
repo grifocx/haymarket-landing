@@ -11,20 +11,48 @@ export interface ServicePackage {
   turnaround: string;
 }
 
-export function parseServicePackages(raw: string, file: string): ServicePackage[] {
+export interface ServicePricesFile {
+  /** real content date for the "Prices updated" stamp and the /services sitemap lastmod */
+  prices_updated: string;
+  packages: ServicePackage[];
+}
+
+/** YYYY-MM-DD with a real calendar date */
+function isValidDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [y, m, d] = value.split('-').map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  return date.getUTCFullYear() === y && date.getUTCMonth() === m - 1 && date.getUTCDate() === d;
+}
+
+export function parseServicePrices(raw: string, file: string): ServicePricesFile {
   let parsed: unknown;
   try {
     parsed = JSON.parse(raw);
   } catch (err) {
     throw new Error(`${file}: not valid JSON — ${(err as Error).message}`);
   }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+    throw new Error(`${file}: top level must be an object with "prices_updated" and "packages"`);
+  }
+  const obj = parsed as Record<string, unknown>;
+  if (typeof obj.prices_updated !== 'string' || obj.prices_updated.trim() === '') {
+    throw new Error(`${file}: missing required field "prices_updated" (a YYYY-MM-DD date)`);
+  }
+  if (!isValidDate(obj.prices_updated)) {
+    throw new Error(`${file}: "prices_updated" must be a real date in YYYY-MM-DD form, got "${obj.prices_updated}"`);
+  }
+  return { prices_updated: obj.prices_updated, packages: parseServicePackages(obj.packages, file) };
+}
+
+export function parseServicePackages(raw: unknown, file: string): ServicePackage[] {
+  const parsed = raw;
   if (!Array.isArray(parsed)) {
-    throw new Error(`${file}: top level must be an array of service packages`);
+    throw new Error(`${file}: "packages" must be an array of service packages`);
   }
   if (parsed.length === 0) {
-    throw new Error(`${file}: array is empty`);
+    throw new Error(`${file}: "packages" array is empty`);
   }
-
   const seenIds = new Set<number>();
   const seenNames = new Set<string>();
   return parsed.map((entry, i) => {

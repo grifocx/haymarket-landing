@@ -5,11 +5,8 @@ import { pageMeta, BASE_URL } from '../src/pageMeta';
 import { loadAnswers } from './answers';
 import { TOPICS } from '../src/answersData';
 
-// which source file's mtime drives lastmod for each route
+// which source file's mtime drives lastmod for routes without a hand-maintained date
 export const routeSourceFile: Record<string, string[]> = {
-  '/': ['src/pages/Home.tsx', 'src/reviews.ts'],
-  '/catalog': ['src/pages/Catalog.tsx', 'src/products.ts'],
-  '/services': ['src/pages/Services.tsx', 'content/service-prices.json'],
   '/answers': ['src/pages/Answers.tsx'],
 };
 
@@ -27,7 +24,9 @@ export function lastModForFiles(root: string, files: string[]): string {
   return new Date(newest).toISOString().slice(0, 10);
 }
 
-function lastModForRoute(root: string, route: string): string {
+export function getRouteLastmod(root: string, route: string): string {
+  const meta = pageMeta[route];
+  if (meta?.lastmod) return meta.lastmod;
   return lastModForFiles(root, routeSourceFile[route] ?? ['src/pages/Home.tsx']);
 }
 
@@ -45,17 +44,25 @@ export function sitemapPlugin(): Plugin {
       const outDir = path.join(root, 'dist');
       if (!fs.existsSync(outDir)) return;
 
+      // topic and index pages track the newest answer's real updated date
+      const answers = loadAnswers(root);
+      const newestAnswer = answers.reduce(
+        (acc, a) => (a.updated > acc ? a.updated : acc),
+        '2000-01-01'
+      );
+      // override the /answers index entry (its pageMeta has no hand-maintained date)
       const staticUrls = Object.keys(pageMeta).map((route) => {
         const loc = route === '/' ? `${BASE_URL}/` : `${BASE_URL}${route}`;
-        return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastModForRoute(root, route)}</lastmod>\n  </url>`;
+        const lastmod = route === '/answers' ? newestAnswer : getRouteLastmod(root, route);
+        return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
       });
 
       const topicUrls = TOPICS.map(
         (topic) =>
-          `  <url>\n    <loc>${BASE_URL}/answers/topic/${topic}</loc>\n    <lastmod>${lastModForRoute(root, '/answers')}</lastmod>\n  </url>`
+          `  <url>\n    <loc>${BASE_URL}/answers/topic/${topic}</loc>\n    <lastmod>${newestAnswer}</lastmod>\n  </url>`
       );
 
-      const answerUrls = loadAnswers(root).map(
+      const answerUrls = answers.map(
         (answer) =>
           `  <url>\n    <loc>${BASE_URL}/answers/${answer.slug}</loc>\n    <lastmod>${lastModForAnswer(answer)}</lastmod>\n  </url>`
       );

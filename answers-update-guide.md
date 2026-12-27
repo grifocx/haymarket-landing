@@ -121,7 +121,7 @@ Read the error — it names the file and the problem. Fix the file and rebuild.
   detail is unknown ("rush service?", "loaner bikes?"), say what *is* known and invite a
   call — do not invent a promise.
 - **Prices stay in sync.** Tune-up, e-bike service, flat repair, and fitting prices also
-  live in `content/service-prices.json`. If a price changes, update that file — the services
-  page, the "Prices updated" stamp, and the search-engine data all rebuild from it
-  data file.
+  live in `content/service-prices.json`. If a price changes, update that file — and set
+  its `prices_updated` date to the day you made the change — so the services page, the
+  "Prices updated" stamp, and the search-engine data all rebuild from it
 - **Match the existing voice**: friendly, plain-spoken, honest, no hype.

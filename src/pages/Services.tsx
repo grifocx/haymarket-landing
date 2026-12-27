@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 import { Info } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { BackToTop } from '../components/BackToTop';
-import { servicePackages } from '../serviceIndex';
+import { servicePackages, pricesUpdated } from '../serviceIndex';
 import { CommonQuestions } from '../components/CommonQuestions';
 import { scrollToSection } from '../utils/helpers';
 
@@ -22,8 +22,6 @@ export function Services() {
       }, 100);
     }
   }, [location]);
-
-  const pricesUpdated = __PRICES_UPDATED__;
 
   return (
     <Layout>

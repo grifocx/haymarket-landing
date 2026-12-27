@@ -1,10 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseServicePackages, type ServicePackage } from '../src/serviceData';
+import { parseServicePrices, type ServicePackage, type ServicePricesFile } from '../src/serviceData';
 
 const SERVICE_PRICES_FILE = 'content/service-prices.json';
 
-export function loadServicePackages(root: string = process.cwd()): ServicePackage[] {
+export function loadServicePrices(root: string = process.cwd()): ServicePricesFile {
   const filePath = path.join(root, SERVICE_PRICES_FILE);
   let raw: string;
   try {
@@ -12,5 +12,9 @@ export function loadServicePackages(root: string = process.cwd()): ServicePackag
   } catch {
     throw new Error(`${SERVICE_PRICES_FILE}: file not found`);
   }
-  return parseServicePackages(raw, SERVICE_PRICES_FILE);
+  return parseServicePrices(raw, SERVICE_PRICES_FILE);
+}
+
+export function loadServicePackages(root: string = process.cwd()): ServicePackage[] {
+  return loadServicePrices(root).packages;
 }

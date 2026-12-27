@@ -2,11 +2,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { getPageMeta, BASE_URL } from './src/pageMeta';
-import { sitemapPlugin, lastModForFiles, routeSourceFile } from './plugins/sitemap';
+import { sitemapPlugin } from './plugins/sitemap';
 import { indexNowPlugin } from './plugins/indexnow';
 import { loadAnswers } from './plugins/answers';
-import { loadServicePackages } from './plugins/services';
-import type { ServicePackage } from './src/serviceData';
+import { loadServicePrices } from './plugins/services';
+import type { ServicePackage, ServicePricesFile } from './src/serviceData';
 import { TOPICS, TOPIC_LABELS } from './src/answersData';
 
 function toScriptTag(json: unknown): string {
@@ -20,7 +20,8 @@ function toScriptTag(json: unknown): string {
 
 const STORE_ID = `${BASE_URL}/#store`;
 
-function buildServiceJsonLd(packages: ServicePackage[]): unknown[] {
+function buildServiceJsonLd(prices: ServicePricesFile): unknown[] {
+  const packages: ServicePackage[] = prices.packages;
   return packages.map((pkg) => {
     const offer: Record<string, unknown> =
       pkg.price_note === ''
@@ -160,7 +161,7 @@ function injectHeadTags(html: string, route: string): string {
     ];
   } else if (normalizedRoute === '/services') {
     meta = getPageMeta(route);
-    jsonLd = buildServiceJsonLd(loadServicePackages());
+    jsonLd = buildServiceJsonLd(loadServicePrices());
   } else {
     meta = getPageMeta(route);
   }
@@ -202,9 +203,6 @@ function injectHeadTags(html: string, route: string): string {
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react(), securityHeadersPlugin(), sitemapPlugin(), indexNowPlugin()],
-  define: {
-    __PRICES_UPDATED__: JSON.stringify(lastModForFiles(process.cwd(), routeSourceFile['/services'])),
-  },
   ssgOptions: {
     script: 'async',
     dirStyle: 'nested',

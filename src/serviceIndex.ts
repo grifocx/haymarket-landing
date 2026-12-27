@@ -1,4 +1,4 @@
-import { parseServicePackages, type ServicePackage } from './serviceData';
+import { parseServicePrices, type ServicePackage } from './serviceData';
 
 const modules = import.meta.glob('/content/service-prices.json', {
   query: '?raw',
@@ -11,7 +11,9 @@ if (entries.length === 0) {
   throw new Error('content/service-prices.json not found');
 }
 
-export const servicePackages: ServicePackage[] = parseServicePackages(
-  entries[0][1],
-  'content/service-prices.json'
-);
+const parsed = parseServicePrices(entries[0][1], 'content/service-prices.json');
+
+export const servicePackages: ServicePackage[] = parsed.packages;
+
+/** real content date for the "Prices updated" stamp */
+export const pricesUpdated: string = parsed.prices_updated;
