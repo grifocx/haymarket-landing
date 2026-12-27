@@ -74,14 +74,15 @@ if you want them sequential, but any unique string works.
 
 ### Step 4 — Update the total review count (optional)
 
-Near the top of the reviews section in `src/pages/Home.tsx`, there is a badge showing
-the total review count:
+Near the top of `src/reviews.ts`, there is a constant with the total review count:
 
-```tsx
-<span>1,097 Reviews on Listen360</span>
+```typescript
+export const totalReviewCount = 1097;
 ```
 
-Update this number to match the current count shown on the Listen360 page header.
+Update this number to match the current count shown on the Listen360 page header. Every
+display that uses the count — the badge, the "Read All … Reviews" button, and the Home
+stats block — reads from this one constant, so a single edit updates them all.
 
 ### Step 5 — Deploy
 

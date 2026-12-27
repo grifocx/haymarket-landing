@@ -68,6 +68,10 @@ export interface Ride {
   highlightColor: string;  // brand color for the card accent — see color rotation below
 }
 
+// Use the bright palette for borders and accents only. Where white text sits on a
+// color (buttons, badges), use the accessible darkened shades from the December 2026
+// contrast work: lime #73BB44 → #4C7A22, orange #F36E32 → #B84E19.
+
 export const localRides: Ride[] = [
   {
     id: '1',
@@ -119,7 +123,7 @@ Create a card component following the styling conventions of `ProductCard.tsx`:
 - Top border accent using `border-t-4` with the ride's `highlightColor` (same pattern as `ProductCard`)
 - Display: ride name (Montserrat bold, `text-[#144D3A]`), description, distance, difficulty, and surface
 - Use Lucide React icons: `MapPin` for distance/surface, `Mountain` or `Gauge` for difficulty, `Route` or `ExternalLink` for the route link
-- Route link button: orange (`#F36E32`) button styled like the ProductCard CTA, with `target="_blank" rel="noopener noreferrer"` so it opens in a new tab
+- Route link button: accessible orange (`#B84E19`) button styled like the ProductCard CTA, with `target="_blank" rel="noopener noreferrer"` so it opens in a new tab
 - Fully responsive, minimum 48×48px touch targets on the button (matches existing accessibility standard)
 - Import all icons used at the top of the file (e.g., `import { MapPin, Gauge, ExternalLink } from 'lucide-react'`)
 
@@ -145,9 +149,13 @@ badge colors by difficulty:
 
 | Difficulty | Badge Background | Badge Text |
 |------------|-----------------|------------|
-| Easy | `#73BB44` (lime) | white |
+| Easy | `#4C7A22` (accessible lime) | white |
 | Moderate | `#F5E100` (yellow) | `#144D3A` (dark green) |
-| Challenging | `#F36E32` (orange) | white |
+| Challenging | `#B84E19` (accessible orange) | white |
+
+Use the darkened shades, not the bright originals: white text on bright lime (`#73BB44`)
+or orange (`#F36E32`) fails the WCAG AA contrast floor (2.35:1 and 2.96:1) — the same
+issue fixed site-wide in December 2026 (task 3 in `2027-task-list.md`).
 
 Surface badges can use a neutral style (`bg-gray-100 text-[#144D3A]`) or a subtle
 colored variant. Keep contrast readable on all badge backgrounds.
@@ -435,8 +443,11 @@ The sitemap is built at build time from `src/pageMeta.ts` (`plugins/sitemap.ts`)
 the two new routes have `pageMeta` entries (Section 6a) and route definitions in
 `src/App.tsx`, add them to `routeSourceFile` in `plugins/sitemap.ts` so their
 `<lastmod>` dates track the right source files (e.g. `src/rides.ts`,
-`src/maintenance.ts`). No hand-editing of `public/sitemap.xml` — that file is a legacy
-copy and is overwritten in `dist/` on every build.
+`src/maintenance.ts`), and give each route a hand-maintained `lastmod` in its
+`src/pageMeta.ts` entry (the pattern Home/Catalog/About use — see task 2 in
+`2027-task-list.md`). No hand-editing of any sitemap file — `public/sitemap.xml` is a
+stale legacy copy (a deletion candidate in task 10); the real sitemap is generated into
+`dist/` on every build.
 
 ---
 
@@ -579,7 +590,8 @@ Common first guides that provide the most value to customers:
 | `src/App.tsx` | Add two lazy-loaded routes (`/rides`, `/maintenance`) |
 | `src/pages/Home.tsx` | Add two teaser sections; extend hash navigation for `#rides` and `#maintenance` |
 | `src/components/Layout.tsx` | Add Rides and Guides to Home nav (desktop + mobile) and footer Quick Links |
-| `public/sitemap.xml` | Add two new `<url>` entries |
+| `src/pageMeta.ts` | Add the two route entries (Section 6a) with hand-maintained `lastmod` dates |
+| `plugins/sitemap.ts` | Add the two routes to `routeSourceFile` (Section 6c) |
 | `README.md` | Docs table already references the new features via `features-implementation-guide.md` |
 | `ROADMAP.md` / `CHANGELOG.md` | Move the two feature items from "Next Up" to "Completed" with a dated changelog entry once shipped |
 

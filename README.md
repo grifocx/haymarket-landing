@@ -104,8 +104,10 @@ public/                      # Product images, logos, robots.txt, sitemap.xml, _
 | Color | Hex | Usage |
 |-------|-----|-------|
 | Deep Forest Green | `#144D3A` | Headings, primary text |
-| Lime Green | `#73BB44` | Accents, hover states (fails contrast behind white text — corrected shade in the 2027 task list) |
-| Coral Orange | `#F36E32` | Primary CTA buttons (fails contrast behind white text — corrected shade in the 2027 task list) |
+| Lime Green | `#73BB44` | Bright accents: borders, dots, icon-only fills with dark icons |
+| Coral Orange | `#F36E32` | Bright accent fills (icons, badges) |
+| Accessible Lime (darkened) | `#4C7A22` | White-text CTAs and lime-colored text on white (5.10:1); hover `#3E641B` |
+| Accessible Orange (darkened) | `#B84E19` | White-text CTAs and orange-colored text on white (5.07:1); hover `#9A3F12` |
 | Bright Yellow | `#F5E100` | Secondary accents, badges |
 | Lime | `#CBD92A` | Additional accent variety |
 
@@ -121,7 +123,7 @@ All colors are also defined in `src/theme.ts` (components still use hardcoded he
 
 WCAG 2.1 Level AA: full keyboard navigation (ESC closes modal/menu, Enter/Space activates items, focus trap in PhoneModal), ARIA labels on all controls, 48px minimum touch targets, timezone-correct store hours (America/New_York), semantic HTML with descriptive alt text.
 
-Note: the December 2026 code review measured white-on-lime and white-on-orange buttons below the AA contrast floor — the verified replacement shades and the wider accessibility fixes are tracked in the 2027 task list (tasks 3 and 12).
+Note: the December 2026 code review measured white-on-lime (2.35:1) and white-on-orange (2.96:1) below the AA floor. Every white-text button and colored-text-on-white element now uses the darkened shades above (both ≥5:1), and icons on bright brand fills use dark green to clear the 3:1 non-text floor. Remaining accessibility work (dialog roles, focus management, scroll lock) is tracked in the 2027 task list (task 12).
 
 ## SEO
 
@@ -161,6 +163,7 @@ npm run lint       # ESLint
 - [ ] Store-hours badge shows the correct Open/Closed state
 - [ ] Each page's HTML has its own title/canonical (view-source on `/catalog` and `/services` — should not say "Premier Bike Shop … Since 2007")
 - [ ] Generated `dist/sitemap.xml` lists every route with a current `<lastmod>`
+- [ ] A junk URL (e.g. `/no-such-page`) returns a real 404 status with the dedicated 404 page — not the home page with status 200
 - [ ] Build log shows the IndexNow ping (Netlify/CI only)
 - [ ] Footer on every page shows the same name/address/phone/hours as the JSON-LD
 - [ ] Built `/services` HTML validates cleanly at validator.schema.org (12 Service/Offer blocks); Home passes the Google Rich Results Test
