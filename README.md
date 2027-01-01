@@ -194,3 +194,4 @@ All five product photos are WebP at 1200px and well under the 150 KB guideline (
 - Production security headers come from `public/_headers`; the dev server applies the same set via `vite.config.ts`
 - No database: Supabase was removed in November 2025 and the site is fully static (the last `.env` leftovers were cleared in December 2026)
 - The design avoids purple/indigo colors per brand requirements
+- I might need to document Bolt - Netlify - GitHub synch better and stop having other agents mess with code
