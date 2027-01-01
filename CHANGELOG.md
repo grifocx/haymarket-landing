@@ -2,6 +2,19 @@
 
 All notable changes to the Haymarket Bicycles website, in chronological order. Open and future work lives in `PLAN.md`; day-to-day staff content workflows live in `reviews-update-guide.md`, `answers-update-guide.md`, and `features-implementation-guide.md`.
 
+## 2027
+
+### January 2027 — Product Images Converted to WebP
+
+- **All five product photos are now WebP, 97% lighter** — the catalog served five full-size
+  PNGs (1.1–4.2 MB each, 9.4 MB total) on a card that displays them 256 px tall. Each was
+  converted with the README's one-liner (`magick input.png -resize 1200x -quality 82
+  output.webp`) to 1200 px wide WebP at quality 82: 38–72 KB each, 285 KB total, a 97.1%
+  reduction. `src/products.ts` now points at the `.webp` files and the PNGs are removed.
+  Verified in the built site at 390 px and 1440 px viewports: all five images return 200 as
+  `image/webp`, decode at 1200 px wide, and stay sharp (PSNR 42.7–44.6 dB against the
+  originals). Typecheck, lint, and the production build pass. Plan item 16.
+
 ## 2026
 
 ### December 2026 — Documentation Consolidated

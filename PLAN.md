@@ -72,11 +72,6 @@ Ordered by the review's own suggested sequence. Items 1–7 are done (see Comple
   alongside task 3 so the contrast-corrected shades land as tokens rather than as more
   hardcoding.
 
-- [ ] **16. Convert product images to WebP** — [Roadmap] — *S–M*
-  The five product PNGs total 9.6 MB. Convert to 1200px WebP q82 (~97% smaller), update
-  `src/products.ts`, remove the originals once verified. Conversion command is in the
-  README's image guide.
-
 ---
 
 ## Recurring — content operations (non-code, all year)
@@ -133,6 +128,13 @@ Full build spec: `features-implementation-guide.md`; the content to gather first
   page, dynamic OG images.
 
 ---
+
+## Completed — January 2027
+
+- **16. Convert product images to WebP** — [Roadmap] — the five catalog photos went from
+  9.4 MB of PNG to 279 KB of 1200px WebP at quality 82 (97.1% smaller), references updated
+  in `src/products.ts`, originals removed, and all five verified in the built site at
+  mobile and desktop widths. Full detail is in `CHANGELOG.md`.
 
 ## Completed — December 2026 (code-review fixes 1–7)
 
