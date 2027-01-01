@@ -170,19 +170,20 @@ npm run lint       # ESLint
 
 ## Managing Product Images
 
-- Product images live in `/public/` and are referenced from `src/products.ts` by root-relative paths (`/trek-domane.png`) so they load correctly on every route.
+- Product images live in `/public/` and are referenced from `src/products.ts` by root-relative paths (`/trek-domane.webp`) so they load correctly on every route.
 
 | Attribute | Value |
 |-----------|-------|
 | Format | WebP preferred (~quality 82); avoid PNG for photos |
 | Dimensions | 1200px wide |
 | Max size | 150 KB recommended |
+| Current total | 285 KB for all five product photos (38–72 KB each) |
 | Naming | lowercase-hyphens, no spaces (e.g. `trek-domane.webp`) |
 | Display | 256px-tall card (`h-64`), center-cropped via `object-cover` |
 
 Conversion one-liner (ImageMagick): `magick input.png -resize 1200x -quality 82 output.webp`
 
-**Note:** the original product PNGs are still in the project at full size and are what the site currently serves — converting them to WebP is on the plan (item 16).
+All five product photos are WebP at 1200px and well under the 150 KB guideline (38–72 KB each, 285 KB total); the original multi-megabyte PNGs were removed in January 2027.
 
 ## Notes
 
